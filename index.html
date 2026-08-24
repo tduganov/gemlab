@@ -3,492 +3,1240 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GemLab — Портал экспертизы и оформления грузов</title>
+<title>GemLab — система испытательной лаборатории</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --ink:#0C1C16; --ink-2:#33433B; --muted:#6B7A72;
-  --bg:#F3F6F4; --panel:#FFFFFF; --soft:#F7FAF8;
-  --line:#E6ECE8; --line-2:#EFF3F0;
-  --green:#0E9F6E; --green-d:#0A7A54; --green-soft:#E3F6EC; --lime:#62D99A;
-  --blue:#2563EB; --blue-soft:#E7EEFD;
-  --amber:#B0710F; --amber-soft:#FBEFD7;
-  --red:#D0453C; --red-soft:#FBE6E4;
-  --grey-soft:#ECEFED;
-  --r:16px; --r-sm:11px;
-  --shadow:0 1px 2px rgba(12,28,22,.04),0 12px 32px -14px rgba(12,28,22,.14);
-  --shadow-sm:0 1px 2px rgba(12,28,22,.05);
-}
-*{box-sizing:border-box}
-html,body{margin:0;padding:0}
-body{font-family:"Inter",system-ui,sans-serif;background:var(--bg);color:var(--ink);
-  font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
-button{font-family:inherit;cursor:pointer}
-:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:6px}
-.head{font-family:"Manrope",sans-serif}
-.hide{display:none!important}
+:root{--ink:#0C1C16;--ink2:#33433B;--muted:#6B7A72;--bg:#F3F6F4;--panel:#FFF;--soft:#F7FAF8;
+--line:#E6ECE8;--line2:#EFF3F0;--green:#0E9F6E;--green-d:#0A7A54;--green-soft:#E3F6EC;--green-line:#C9E9D6;--lime:#62D99A;
+--blue:#2563EB;--blue-soft:#E7EEFD;--amber:#B0710F;--amber-soft:#FBEFD7;--amber-line:#EFD9A8;--red:#C0392B;--red-soft:#FBE6E4;
+--r:16px;--rs:11px;--sh:0 1px 2px rgba(12,28,22,.05),0 12px 32px -14px rgba(12,28,22,.14)}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+button{font-family:inherit;cursor:pointer}:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:6px}
+.hide{display:none!important}.sp{flex:1}.rt{text-align:right}
+input,select,textarea{font-family:inherit;font-size:13px}
 
-/* gem mark */
-.gem{display:inline-block}
-.gem svg{display:block}
+/* login */
+#login{position:fixed;inset:0;display:grid;grid-template-columns:1.05fr .95fr;z-index:60;background:var(--bg)}
+.lhero{background:linear-gradient(155deg,#0B2018,#0C2E22 55%,#0A7A54 150%);color:#EAF4EE;padding:46px 54px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.lhero::after{content:"";position:absolute;right:-120px;bottom:-120px;width:420px;height:420px;background:radial-gradient(circle,rgba(98,217,154,.22),transparent 65%);border-radius:50%}
+.lb{display:flex;align-items:center;gap:13px;font-family:Manrope;font-weight:800;font-size:20px;position:relative;z-index:2}
+.lmid{margin:auto 0;position:relative;z-index:2}
+.lmid h1{font-family:Manrope;font-weight:800;font-size:33px;line-height:1.14;margin:0 0 16px;max-width:16ch}
+.lmid p{font-size:15px;color:#A9C6B8;max-width:44ch;margin:0 0 26px}
+.lfi{display:flex;align-items:center;gap:12px;font-size:13.5px;color:#D5E7DD;margin-bottom:12px}
+.lfi .i{width:30px;height:30px;border-radius:9px;background:rgba(98,217,154,.16);color:var(--lime);display:grid;place-items:center;flex:none}
+.lfoot{position:relative;z-index:2;font-size:12.5px;color:#6E8A7C}
+.lform{display:flex;align-items:center;justify-content:center;padding:40px}
+.lcard{width:100%;max-width:380px}
+.lcard h2{font-family:Manrope;font-weight:800;font-size:25px;margin:0 0 5px}
+.lcard .s{color:var(--muted);margin:0 0 26px}
+.blogin{width:100%;border:0;background:var(--green);color:#fff;font-weight:700;font-size:14.5px;padding:13px;border-radius:var(--rs);margin-top:6px}
+.blogin:hover{background:var(--green-d)}
+.ldiv{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px;margin:22px 0}
+.ldiv::before,.ldiv::after{content:"";flex:1;height:1px;background:var(--line)}
+.dbtn{display:flex;align-items:center;gap:12px;width:100%;border:1px solid var(--line);background:#fff;border-radius:var(--rs);padding:11px 13px;text-align:left;margin-bottom:10px}
+.dbtn:hover{border-color:var(--green);background:var(--green-soft)}
+.dbtn .a{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none;background:var(--green-soft);color:var(--green-d)}
+.dbtn.cl .a{background:var(--blue-soft);color:var(--blue)}
+.dbtn .t{font-weight:600;font-size:13.5px}.dbtn .d{font-size:11.5px;color:var(--muted)}
 
-/* ============ LOGIN ============ */
-#login{position:fixed;inset:0;display:grid;grid-template-columns:1.05fr .95fr;z-index:50;background:var(--bg)}
-.login-hero{
-  background:linear-gradient(155deg,#0B2018 0%,#0C2E22 55%,#0A7A54 145%);
-  background-color:#0B2018;color:#EAF4EE;padding:48px 56px;display:flex;flex-direction:column;position:relative;overflow:hidden}
-.login-hero::after{content:"";position:absolute;right:-120px;bottom:-120px;width:420px;height:420px;
-  background:radial-gradient(circle,rgba(98,217,154,.22),transparent 65%);border-radius:50%}
-.lh-brand{display:flex;align-items:center;gap:13px;font-family:"Manrope";font-weight:800;font-size:20px;letter-spacing:-.01em}
-.lh-mid{margin-top:auto;margin-bottom:auto;position:relative;z-index:2}
-.lh-mid h1{font-family:"Manrope";font-weight:800;font-size:38px;line-height:1.12;letter-spacing:-.02em;margin:0 0 16px;max-width:15ch}
-.lh-mid p{font-size:15.5px;color:#A9C6B8;max-width:42ch;margin:0 0 30px}
-.lh-feats{display:flex;flex-direction:column;gap:13px}
-.lh-feat{display:flex;align-items:center;gap:12px;font-size:14px;color:#D5E7DD}
-.lh-feat .fic{width:30px;height:30px;border-radius:9px;background:rgba(98,217,154,.16);color:var(--lime);display:grid;place-items:center;font-size:14px;flex:none}
-.lh-foot{position:relative;z-index:2;font-size:12.5px;color:#6E8A7C}
-
-.login-form{display:flex;align-items:center;justify-content:center;padding:40px}
-.login-card{width:100%;max-width:380px}
-.login-card .lc-h{font-family:"Manrope";font-weight:800;font-size:25px;letter-spacing:-.01em;margin:0 0 5px}
-.login-card .lc-s{color:var(--muted);font-size:14px;margin:0 0 26px}
-.lf{margin-bottom:15px}
-.lf label{display:block;font-size:12.5px;font-weight:600;margin-bottom:7px;color:var(--ink-2)}
-.lf input{width:100%;border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 14px;font-family:inherit;font-size:14px;background:var(--soft)}
-.lf input:focus{outline:0;border-color:var(--green);background:#fff}
-.btn-login{width:100%;border:0;background:var(--green);color:#fff;font-weight:700;font-size:14.5px;padding:13px;border-radius:var(--r-sm);margin-top:6px;transition:.15s}
-.btn-login:hover{background:var(--green-d)}
-.lc-div{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px;margin:22px 0}
-.lc-div::before,.lc-div::after{content:"";flex:1;height:1px;background:var(--line)}
-.demo-btns{display:flex;flex-direction:column;gap:10px}
-.demo-btn{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:#fff;border-radius:var(--r-sm);padding:11px 13px;text-align:left;transition:.13s}
-.demo-btn:hover{border-color:var(--green);background:var(--green-soft)}
-.demo-btn .da{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
-.demo-btn.cl .da{background:var(--blue-soft);color:var(--blue)}
-.demo-btn.lab .da{background:var(--green-soft);color:var(--green-d)}
-.demo-btn .dt{font-weight:600;font-size:13.5px}
-.demo-btn .dd{font-size:11.5px;color:var(--muted)}
-.demo-btn .arr{margin-left:auto;color:var(--muted)}
-
-/* ============ APP ============ */
-.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
-.sidebar{background:var(--panel);border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+/* shell */
+.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+.side{background:var(--panel);border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
 .brand{display:flex;gap:12px;align-items:center;padding:6px 8px 18px}
-.brand .bt{font-family:"Manrope";font-weight:800;font-size:18px;letter-spacing:-.01em}
+.brand .bt{font-family:Manrope;font-weight:800;font-size:18px}
 .brand .bs{font-size:10.5px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;font-weight:600}
-.nav-label{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:12px 10px 7px;font-weight:600}
-.nav a{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:var(--r-sm);color:var(--ink-2);text-decoration:none;font-weight:600;font-size:13.5px;transition:.13s}
-.nav a:hover{background:var(--soft)}
-.nav a.active{background:var(--green-soft);color:var(--green-d)}
+.nl{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:12px 10px 7px;font-weight:600}
+.nav a{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:var(--rs);color:var(--ink2);text-decoration:none;font-weight:600;font-size:13.5px}
+.nav a:hover{background:var(--soft)}.nav a.on{background:var(--green-soft);color:var(--green-d)}
 .nav a .ic{width:18px;flex:none;opacity:.8}
-.nav a.active .ic{opacity:1}
-.nav a .badge{margin-left:auto;background:var(--green);color:#fff;font-size:11px;font-weight:700;border-radius:20px;padding:1px 8px}
-.side-card{margin-top:auto;background:linear-gradient(155deg,#0C2E22,#0A7A54);border-radius:var(--r);padding:15px;color:#D5E7DD}
-.side-card .sc-t{font-family:"Manrope";font-weight:700;font-size:13.5px;color:#fff;margin-bottom:3px}
-.side-card .sc-d{font-size:11.5px;color:#A9C6B8}
-
+.nav a .bd{margin-left:auto;background:var(--green);color:#fff;font-size:11px;font-weight:700;border-radius:20px;padding:1px 8px}
+.scard{margin-top:auto;background:linear-gradient(155deg,#0C2E22,#0A7A54);border-radius:var(--r);padding:14px;color:#D5E7DD}
+.scard .t{font-family:Manrope;font-weight:700;font-size:13px;color:#fff;margin-bottom:3px}
+.scard .d{font-size:11.5px;color:#A9C6B8;margin-bottom:8px}
+.scard button{width:100%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#EAF4EE;font-size:11.5px;font-weight:600;padding:6px;border-radius:8px}
 .main{min-width:0;display:flex;flex-direction:column}
-.topbar{background:rgba(243,246,244,.8);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:13px 28px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:20}
+.top{background:rgba(243,246,244,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 26px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:20}
 .crumb{font-size:13px;color:var(--muted)}.crumb b{color:var(--ink);font-weight:700}
-.topbar .spacer{flex:1}
-.search{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-sm);padding:8px 12px;width:240px;color:var(--muted);font-size:13px}
-.search input{border:0;background:transparent;outline:0;flex:1;font:inherit;font-size:13px;color:var(--ink)}
-.u-menu{position:relative}
-.u-chip{display:flex;align-items:center;gap:9px;padding:5px 7px 5px 12px;border:1px solid var(--line);border-radius:30px;background:var(--panel);font-size:12.5px;font-weight:600}
-.u-chip .av{width:28px;height:28px;border-radius:50%;background:var(--green-soft);color:var(--green-d);display:grid;place-items:center;font-size:11px;font-weight:700}
-.u-drop{position:absolute;right:0;top:46px;background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);box-shadow:var(--shadow);padding:6px;min-width:180px;z-index:30}
-.u-drop button{display:flex;width:100%;align-items:center;gap:9px;border:0;background:none;padding:9px 11px;border-radius:8px;font-size:13px;font-weight:600;color:var(--ink-2);text-align:left}
-.u-drop button:hover{background:var(--soft)}
+.uchip{display:flex;align-items:center;gap:9px;padding:5px 12px 5px 7px;border:1px solid var(--line);border-radius:30px;background:var(--panel);font-size:12.5px;font-weight:600}
+.uchip .av{width:28px;height:28px;border-radius:50%;background:var(--green-soft);color:var(--green-d);display:grid;place-items:center;font-size:11px;font-weight:700}
+.cont{padding:22px 26px 70px;max-width:1280px;width:100%}
+.ph{display:flex;align-items:flex-end;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.ph h1{font-family:Manrope;font-weight:800;font-size:25px;margin:0}
+.ph p{margin:6px 0 0;color:var(--muted);font-size:13.5px}
 
-.content{padding:26px 28px 64px;max-width:1200px;width:100%}
-.page-head{display:flex;align-items:flex-end;gap:16px;margin-bottom:22px;flex-wrap:wrap}
-.page-head h1{font-family:"Manrope";font-weight:800;font-size:26px;margin:0;letter-spacing:-.02em}
-.page-head p{margin:6px 0 0;color:var(--muted);font-size:14px}
-.page-head .spacer{flex:1}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:600;font-size:13px;padding:9px 14px;border-radius:var(--rs);display:inline-flex;align-items:center;gap:7px}
+.btn:hover{background:var(--soft)}
+.btn.g{background:var(--green);color:#fff;border-color:var(--green)}.btn.g:hover{background:var(--green-d)}
+.btn.dk{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.sm{padding:6px 11px;font-size:12.5px}
+.btn.dn{color:var(--red);border-color:#EFD3D0;background:#fff}.btn.dn:hover{background:var(--red-soft)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
 
-.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:600;font-size:13px;padding:10px 15px;border-radius:var(--r-sm);display:inline-flex;align-items:center;gap:7px;transition:.13s}
-.btn:hover{background:var(--soft);border-color:#d9e0db}
-.btn-green{background:var(--green);color:#fff;border-color:var(--green)}.btn-green:hover{background:var(--green-d);border-color:var(--green-d)}
-.btn-dark{background:var(--ink);color:#fff;border-color:var(--ink)}.btn-dark:hover{background:#16332750}
-.btn-sm{padding:7px 12px;font-size:12.5px}
-
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:24px}
-.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow-sm)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--sh)}
 .kpi .l{font-size:12px;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:8px}
-.kpi .v{font-family:"Manrope";font-size:31px;font-weight:800;margin-top:9px;letter-spacing:-.02em}
-.kpi .d{font-size:11.5px;margin-top:3px;color:var(--muted)}
-.kpi .dot{width:9px;height:9px;border-radius:50%;flex:none}
+.kpi .v{font-family:Manrope;font-size:28px;font-weight:800;margin-top:7px}
+.kpi .d{font-size:11.5px;color:var(--muted)}
+.dot{width:9px;height:9px;border-radius:50%;flex:none;display:inline-block}
 
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm);overflow:hidden}
-.panel-head{padding:15px 19px;border-bottom:1px solid var(--line-2);display:flex;align-items:center;gap:12px}
-.panel-head h3{margin:0;font-size:14.5px;font-weight:700}.panel-head .spacer{flex:1}
-.filters{display:flex;gap:7px;flex-wrap:wrap}
-.chipfilter{border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 13px;font-size:12px;color:var(--muted);font-weight:600}
-.chipfilter.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-
-table{width:100%;border-collapse:collapse}
-th{text-align:left;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:12px 19px;border-bottom:1px solid var(--line-2);background:var(--soft)}
-td{padding:14px 19px;border-bottom:1px solid var(--line-2);font-size:13px;vertical-align:middle}
-tr:last-child td{border-bottom:0}
-tr.row{cursor:pointer;transition:.1s}tr.row:hover{background:var(--soft)}
-.id-cell{font-weight:700;font-family:"Manrope"}
-.sub{font-size:11.5px;color:var(--muted)}
-.dir{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:6px;display:inline-block;letter-spacing:.02em}
-.dir.imp{background:var(--blue-soft);color:var(--blue)} .dir.exp{background:var(--green-soft);color:var(--green-d)}
-
-.st{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 11px;border-radius:20px;white-space:nowrap}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.pnh{padding:13px 17px;border-bottom:1px solid var(--line2);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pnh h3{margin:0;font-size:14.5px;font-weight:700}
+table.t{width:100%;border-collapse:collapse}
+.t th{text-align:left;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:10px 15px;border-bottom:1px solid var(--line2);background:var(--soft)}
+.t td{padding:11px 15px;border-bottom:1px solid var(--line2);font-size:13px;vertical-align:middle}
+.t tr:last-child td{border-bottom:0}
+.t tr.row{cursor:pointer}.t tr.row:hover{background:var(--soft)}
+.idc{font-weight:700;font-family:Manrope}.sub{font-size:11.5px;color:var(--muted)}
+.tag{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:6px;display:inline-block;white-space:nowrap}
+.tag.imp{background:var(--blue-soft);color:var(--blue)}.tag.svh{background:#EDE7FB;color:#6B3FC9}
+.tag.rea{background:var(--green-soft);color:var(--green-d)}.tag.fiz{background:var(--amber-soft);color:var(--amber)}
+.tag.exp{background:#FDE8EF;color:#B31B5B}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:20px;white-space:nowrap}
 .st .d{width:7px;height:7px;border-radius:50%}
-.st.s-wait{background:var(--amber-soft);color:var(--amber)} .st.s-wait .d{background:var(--amber)}
-.st.s-prog{background:var(--blue-soft);color:var(--blue)} .st.s-prog .d{background:var(--blue)}
-.st.s-done{background:var(--green-soft);color:var(--green-d)} .st.s-done .d{background:var(--green)}
-.st.s-new{background:var(--grey-soft);color:var(--ink-2)} .st.s-new .d{background:#9aa8a0}
+.st.w{background:var(--amber-soft);color:var(--amber)}.st.w .d{background:var(--amber)}
+.st.p{background:var(--blue-soft);color:var(--blue)}.st.p .d{background:var(--blue)}
+.st.o{background:var(--green-soft);color:var(--green-d)}.st.o .d{background:var(--green)}
+.st.n{background:#ECEFED;color:var(--ink2)}.st.n .d{background:#9aa8a0}
 
-/* tracker */
-.tracker{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px 22px 10px;box-shadow:var(--shadow-sm);margin-bottom:18px;overflow-x:auto}
-.tracker-row{display:flex;min-width:900px}
-.step{flex:1;position:relative;padding:0 4px;text-align:center}
-.step .bar{height:3px;background:var(--line);border-radius:2px;position:absolute;top:18px;left:-50%;right:50%;z-index:0}
-.step:first-child .bar{display:none}
-.step .node{width:38px;height:38px;border-radius:12px;background:#fff;border:2px solid var(--line);display:grid;place-items:center;margin:0 auto 10px;position:relative;z-index:2;font-size:14px;font-weight:800;color:var(--muted);transition:.2s;font-family:"Manrope"}
-.step .nm{font-size:11.5px;font-weight:700;line-height:1.25;color:var(--ink-2)}
-.step .sm{font-size:10px;color:var(--muted);margin-top:2px;min-height:13px}
-.step.done .node{background:var(--green);border-color:var(--green);color:#fff}
-.step.done .bar{background:var(--green)}
-.step.active .node{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 0 0 4px rgba(14,159,110,.18)}
-.step.active .bar{background:linear-gradient(90deg,var(--green),var(--ink))}
-.step.active .nm{color:var(--ink)}
-.step .intg{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:9px;font-weight:800;letter-spacing:.03em;padding:2px 7px;border-radius:10px;white-space:nowrap;background:var(--blue-soft);color:var(--blue)}
-.step .intg.tr{background:var(--amber-soft);color:var(--amber)}
+.trk{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px 18px 6px;box-shadow:var(--sh);margin-bottom:16px;overflow-x:auto}
+.trkr{display:flex;min-width:900px}
+.stp{flex:1;position:relative;text-align:center;padding:0 3px}
+.stp .bar{height:3px;background:var(--line);position:absolute;top:17px;left:-50%;right:50%;border-radius:2px}
+.stp:first-child .bar{display:none}
+.stp .nd{width:36px;height:36px;border-radius:11px;background:#fff;border:2px solid var(--line);display:grid;place-items:center;margin:0 auto 8px;position:relative;z-index:2;font-size:13px;font-weight:800;color:var(--muted);font-family:Manrope}
+.stp .nm{font-size:11px;font-weight:700;color:var(--ink2);line-height:1.25}
+.stp .sm{font-size:9.5px;color:var(--muted);margin-top:2px;min-height:12px}
+.stp.dn .nd{background:var(--green);border-color:var(--green);color:#fff}.stp.dn .bar{background:var(--green)}
+.stp.ac .nd{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 0 0 4px rgba(14,159,110,.18)}
+.stp.ac .bar{background:linear-gradient(90deg,var(--green),var(--ink))}
+.stp .gv{position:absolute;top:-13px;left:50%;transform:translateX(-50%);font-size:8.5px;font-weight:800;background:var(--amber-soft);color:var(--amber);padding:1px 6px;border-radius:10px;white-space:nowrap}
 
-.detail-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:18px}
-.field{padding:12px 0;border-bottom:1px solid var(--line-2);display:flex;justify-content:space-between;gap:12px;font-size:13px}
-.field:last-child{border-bottom:0}.field .k{color:var(--muted)}.field .vv{font-weight:700;text-align:right}
-.doc-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line-2)}
-.doc-row:last-child{border-bottom:0}
-.doc-ic{width:34px;height:40px;border-radius:7px;background:var(--green-soft);border:1px solid #C9E9D6;display:grid;place-items:center;color:var(--green-d);font-size:10px;font-weight:800;flex:none;font-family:"Manrope"}
-.doc-row .dn{font-weight:600;font-size:13px}.doc-row .dd{font-size:11.5px;color:var(--muted)}.doc-row .spacer{flex:1}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow-x:auto}
+.tab{border:0;background:none;padding:11px 15px;font-weight:600;font-size:13.5px;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap}
+.tab:hover{color:var(--ink)}.tab.on{color:var(--green-d);border-bottom-color:var(--green)}
 
-.tl{position:relative}
-.tl-item{position:relative;padding:0 0 16px 24px;border-left:2px solid var(--line);margin-left:6px}
-.tl-item:last-child{border-left-color:transparent;padding-bottom:0}
-.tl-item .tdot{position:absolute;left:-7px;top:1px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--line)}
-.tl-item .tt{font-weight:600;font-size:13px}.tl-item .tm{font-size:11.5px;color:var(--muted);margin-top:1px}
+.grid2{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
+.fieldr{padding:10px 0;border-bottom:1px solid var(--line2);display:flex;justify-content:space-between;gap:12px;font-size:13px}
+.fieldr:last-child{border-bottom:0}.fieldr .k{color:var(--muted)}.fieldr .v{font-weight:600;text-align:right}
 
-.action-box{background:linear-gradient(180deg,var(--green-soft),#fff);border:1px solid #C9E9D6;border-radius:var(--r);padding:17px 18px;margin-bottom:18px}
-.action-box .ah{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14px;margin-bottom:4px;font-family:"Manrope"}
-.action-box .ad{font-size:12.5px;color:var(--ink-2);margin-bottom:14px}
-.action-box .arow{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.fld{margin-bottom:14px}
+.fld label{display:block;font-size:12.5px;font-weight:600;margin-bottom:6px;color:var(--ink2)}
+.fld input,.fld select,.fld textarea{width:100%;border:1px solid var(--line);border-radius:var(--rs);padding:10px 12px;background:var(--soft)}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:0;border-color:var(--green);background:#fff}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.err{border-color:var(--red)!important;background:#FFF7F6!important}
+.errmsg{color:var(--red);font-size:11.5px;margin-top:4px;font-weight:600}
 
-.intg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.intg-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow-sm)}
-.intg-card h4{margin:0 0 2px;font-size:14.5px;font-weight:700;display:flex;align-items:center;gap:8px;font-family:"Manrope"}
-.intg-card .url{font-size:11.5px;color:var(--blue);margin-bottom:13px}
-.intg-card .meta{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line-2)}
-.intg-card .meta b{color:var(--ink);font-weight:600;text-align:right}
-.modepill{font-size:11px;font-weight:800;padding:3px 10px;border-radius:20px}
-.modepill.api{background:var(--green-soft);color:var(--green-d)}.modepill.rpa{background:var(--amber-soft);color:var(--amber)}
+.xt{width:100%;border-collapse:collapse;font-size:12.5px}
+.xt th{background:var(--soft);text-align:left;padding:8px 8px;font-size:10px;text-transform:uppercase;letter-spacing:.02em;color:var(--muted);font-weight:700;border-bottom:1px solid var(--line2);white-space:nowrap}
+.xt td{padding:6px 8px;border-bottom:1px solid var(--line2);vertical-align:middle}
+.xt input,.xt select{border:1px solid var(--line);border-radius:7px;padding:5px 7px;font-size:12.5px;background:var(--soft);width:100%}
+.xt input:focus,.xt select:focus{outline:0;border-color:var(--green);background:#fff}
+.xt input.num{text-align:right}
+.avg{font-weight:800;font-family:Manrope;color:var(--green-d);font-size:13px}
+.ok{color:var(--green-d);font-weight:700;font-size:11.5px;white-space:nowrap}
+.bad{color:var(--red);font-weight:700;font-size:11.5px;white-space:nowrap}
+.xdel{border:0;background:none;color:var(--muted);font-size:15px;padding:2px 5px;border-radius:5px}
+.xdel:hover{background:var(--red-soft);color:var(--red)}
 
-.formcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm);padding:24px;max-width:740px}
-.fg{margin-bottom:16px}.fg label{display:block;font-size:12.5px;font-weight:600;margin-bottom:7px}
-.fg input,.fg select{width:100%;border:1px solid var(--line);border-radius:var(--r-sm);padding:11px 13px;font:inherit;font-size:13.5px;background:var(--soft)}
-.fg input:focus,.fg select:focus{outline:0;border-color:var(--green);background:#fff}
-.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.seg{display:flex;gap:9px}
-.seg label{flex:1;border:1px solid var(--line);border-radius:var(--r-sm);padding:12px;text-align:center;font-weight:600;font-size:13px;cursor:pointer;margin:0}
-.seg input{display:none}.seg label:has(input:checked){border-color:var(--green);background:var(--green-soft);color:var(--green-d)}
-.drop{border:1.5px dashed #C9E9D6;border-radius:var(--r-sm);padding:24px;text-align:center;color:var(--muted);font-size:13px;background:var(--soft)}
-.hint{font-size:11.5px;color:var(--muted);margin-top:6px}
-.note{background:var(--blue-soft);border:1px solid #CFDEFB;border-radius:var(--r-sm);padding:14px 16px;font-size:12.5px;color:#1f3a6b;display:flex;gap:11px;margin-bottom:18px}
-.note .ni{flex:none;color:var(--blue);font-weight:800}
-.back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-weight:600;font-size:12.5px;background:none;border:0;padding:0;margin-bottom:13px}.back:hover{color:var(--ink)}
+.note{border-radius:var(--rs);padding:12px 14px;font-size:12.5px;margin-bottom:14px;display:flex;gap:11px;line-height:1.5}
+.note.b{background:var(--blue-soft);border:1px solid #CFDEFB;color:#1F3A6B}
+.note.a{background:var(--amber-soft);border:1px solid var(--amber-line);color:#6E480A}
+.note.g{background:var(--green-soft);border:1px solid var(--green-line);color:#0A5D40}
+.note .i{font-weight:800;flex:none}
 
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@media (max-width:980px){
-  #login{grid-template-columns:1fr}.login-hero{display:none}
-  .app{grid-template-columns:1fr}
-  .sidebar{position:fixed;left:-270px;z-index:100;transition:left .2s;box-shadow:var(--shadow)}
-  .sidebar.open{left:0}
-  .kpis{grid-template-columns:1fr 1fr}.detail-grid,.intg-grid{grid-template-columns:1fr}.fg-row{grid-template-columns:1fr}
-  .menu-btn{display:inline-flex!important}.search{display:none}
+.actbox{background:linear-gradient(180deg,var(--green-soft),#fff);border:1px solid var(--green-line);border-radius:var(--r);padding:15px 16px;margin-bottom:16px}
+.actbox .h{display:flex;align-items:center;gap:9px;font-weight:700;font-size:13.5px;font-family:Manrope;margin-bottom:3px}
+.actbox .d{font-size:12.5px;color:var(--ink2);margin-bottom:12px}
+
+.docgrid{display:grid;grid-template-columns:225px 1fr;gap:16px}
+.doci{display:flex;gap:10px;align-items:center;border:1px solid var(--line);background:#fff;border-radius:var(--rs);padding:10px 11px;text-align:left;width:100%;margin-bottom:8px}
+.doci:hover{background:var(--soft)}.doci.on{border-color:var(--green);background:var(--green-soft)}
+.doci .ix{width:29px;height:35px;border-radius:5px;background:var(--green-soft);border:1px solid var(--green-line);display:grid;place-items:center;font-size:9px;font-weight:800;color:var(--green-d);flex:none;font-family:Manrope}
+.doci .nm{font-weight:700;font-size:12.5px;line-height:1.25}.doci .no{font-size:11px;color:var(--muted)}
+.paper{background:#fff;border:1px solid var(--line);border-radius:8px;padding:24px 26px;box-shadow:var(--sh);font-size:11.5px;line-height:1.45;color:#111}
+.paper .dh{display:flex;justify-content:space-between;gap:20px;border-bottom:1.5px solid #111;padding-bottom:8px;margin-bottom:12px;font-size:9.5px;line-height:1.35}
+.paper .dt{text-align:center;font-weight:800;font-size:14px;margin:10px 0 3px;font-family:Manrope}
+.paper .dd{text-align:center;font-size:10.5px;color:#555;margin-bottom:12px}
+.paper table{width:100%;border-collapse:collapse;font-size:9.5px;margin:8px 0}
+.paper th,.paper td{border:1px solid #999;padding:4px 5px;text-align:left}
+.paper th{background:#F2F5F3;font-weight:700;font-size:9px}
+.paper .rl{display:flex;gap:8px;padding:2px 0;font-size:10.5px}
+.paper .rl b{min-width:180px;font-weight:600;color:#444}
+.sigs{display:flex;justify-content:space-between;margin-top:16px;font-size:10px;gap:12px}
+.sigs div{flex:1}.sigline{border-bottom:1px solid #666;height:15px;margin-bottom:3px}
+.stampbox{margin-top:12px;padding:8px 10px;border:1px dashed var(--green-line);border-radius:6px;background:var(--green-soft);font-size:10px;color:var(--green-d);font-weight:600}
+
+.calc th{background:var(--ink);color:#fff;text-align:left;padding:10px 12px;font-size:11px;text-transform:uppercase}
+.calc{width:100%;border-collapse:collapse;font-size:13px}
+.calc td{padding:9px 12px;border-bottom:1px solid var(--line2)}
+.calc tr.tot td{background:var(--green-soft);font-weight:800;font-family:Manrope;color:var(--green-d);border:0}
+.pill{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:20px;background:var(--green-soft);color:var(--green-d)}
+.pill.a{background:var(--amber-soft);color:var(--amber)}
+.tl{padding-left:4px}
+.tli{position:relative;padding:0 0 13px 22px;border-left:2px solid var(--line);margin-left:5px}
+.tli:last-child{border-left-color:transparent;padding-bottom:0}
+.tli .td{position:absolute;left:-7px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--green)}
+.tli .tt{font-weight:600;font-size:12.5px}.tli .tm{font-size:11px;color:var(--muted)}
+
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:11px 20px;border-radius:30px;font-size:13px;font-weight:600;z-index:100;opacity:0;transition:.25s;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+
+
+/* ===== ВИТРИНА НА ВХОДЕ ===== */
+.lhero{padding:0;position:relative;overflow:hidden;background:#0B2018}
+.lhero .slides{position:absolute;inset:0}
+.lhero .slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
+ padding:56px 52px 92px;gap:8px;opacity:0;transform:scale(1.04);transition:opacity .8s ease,transform .8s ease;pointer-events:none}
+.lhero .slide.on{opacity:1;transform:scale(1);pointer-events:auto}
+.lhero .slide .txt{flex:none;max-width:none}
+.lhero .slide h2{font-size:34px;max-width:14ch;margin-bottom:14px}
+.lhero .slide p{font-size:15px;max-width:40ch}
+.lhero .slide .art{width:250px;align-self:flex-end;margin-top:-6px}
+.lhero .lbrand{position:absolute;top:34px;left:52px;z-index:8;display:flex;align-items:center;gap:12px;
+ font-family:Manrope;font-weight:800;font-size:21px;color:#fff}
+.lhero .lfoot{position:absolute;bottom:30px;left:52px;z-index:8;font-size:12px;color:rgba(255,255,255,.5)}
+.lhero .hdots{bottom:64px;left:52px}
+.lhero .hnav{bottom:58px;right:44px}
+.lprefs{display:flex;gap:8px;justify-content:flex-end;margin-bottom:18px}
+@media(max-width:980px){
+ #login{grid-template-columns:1fr;display:block}
+ .lhero{display:block!important;position:relative;height:330px}
+ .lhero .slide{padding:64px 24px 74px}
+ .lhero .slide h2{font-size:25px}.lhero .slide p{font-size:13.5px}
+ .lhero .slide .art{width:150px;position:absolute;right:18px;bottom:56px;margin:0}
+ .lhero .lbrand,.lhero .hdots{left:24px}.lhero .lbrand{top:22px}.lhero .lfoot{display:none}
+ .lhero .hnav{right:20px;bottom:52px}
+ .lform{padding:26px 20px 48px}
 }
-.menu-btn{display:none;border:1px solid var(--line);background:#fff;border-radius:10px;width:38px;height:38px;align-items:center;justify-content:center;font-size:18px}
+
+/* ===== ГЛАВНАЯ · БАННЕРЫ ===== */
+.hero{position:relative;border-radius:22px;overflow:hidden;height:290px;margin-bottom:14px;box-shadow:0 18px 46px -22px rgba(12,28,22,.55)}
+.slide{position:absolute;inset:0;display:flex;align-items:center;gap:20px;padding:34px 40px;opacity:0;transform:scale(1.03);
+ transition:opacity .75s ease,transform .75s ease;pointer-events:none}
+.slide.on{opacity:1;transform:scale(1);pointer-events:auto}
+.slide .txt{flex:1;min-width:0;position:relative;z-index:3;color:#fff}
+.slide .eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:800;opacity:.75;margin-bottom:10px}
+.slide h2{font-family:Manrope;font-weight:800;font-size:32px;line-height:1.12;margin:0 0 12px;max-width:15ch;letter-spacing:-.02em}
+.slide p{font-size:14.5px;line-height:1.55;max-width:44ch;margin:0 0 18px;opacity:.86}
+.slide .art{width:330px;flex:none;position:relative;z-index:2;display:grid;place-items:center}
+.slide .art svg{width:100%;height:auto;filter:drop-shadow(0 14px 30px rgba(0,0,0,.45))}
+.slide .bg{position:absolute;inset:0;z-index:0}
+.slide .glow{position:absolute;z-index:1;border-radius:50%;filter:blur(46px);opacity:.55}
+.bstat{display:flex;gap:26px;margin-top:4px}
+.bstat .n{font-family:Manrope;font-weight:800;font-size:26px;line-height:1}
+.bstat .c{font-size:11.5px;opacity:.75;margin-top:3px}
+.bbtn{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#0C1C16;border:0;font-weight:700;font-size:13.5px;padding:11px 20px;border-radius:11px}
+.bbtn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.bbtn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.34);margin-left:9px}
+.hnav{position:absolute;bottom:18px;right:22px;z-index:6;display:flex;gap:8px;align-items:center}
+.hdots{position:absolute;bottom:22px;left:40px;z-index:6;display:flex;gap:7px}
+.hdot{width:26px;height:4px;border-radius:3px;background:rgba(255,255,255,.32);border:0;padding:0;transition:.3s}
+.hdot.on{background:#fff;width:40px}
+.harr{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.12);color:#fff;font-size:15px;display:grid;place-items:center;backdrop-filter:blur(4px)}
+.harr:hover{background:rgba(255,255,255,.26)}
+.spk{animation:spk 2.6s ease-in-out infinite;transform-origin:center}
+@keyframes spk{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+.flt{animation:flt 5.5s ease-in-out infinite;transform-origin:center}
+@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.shine{animation:shine 4s linear infinite}
+@keyframes shine{0%{opacity:.15}45%{opacity:.55}100%{opacity:.15}}
+.qgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.qa{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;text-align:left;box-shadow:var(--sh);transition:.15s}
+.qa:hover{transform:translateY(-2px);border-color:var(--green)}
+.qa .qi{width:36px;height:36px;border-radius:10px;background:var(--green-soft);color:var(--green-d);display:grid;place-items:center;font-size:16px;margin-bottom:9px}
+.qa .qt{font-weight:700;font-size:13.5px}.qa .qd{font-size:11.5px;color:var(--muted);margin-top:2px}
+@media (prefers-reduced-motion:reduce){.spk,.flt,.shine{animation:none}.slide{transition:opacity .2s}}
+@media(max-width:900px){.hero{height:auto;min-height:330px}.slide{flex-direction:column;align-items:flex-start;padding:26px 22px 62px}
+ .slide .art{width:190px;align-self:center}.slide h2{font-size:24px}.qgrid{grid-template-columns:1fr 1fr}.hdots{left:22px}}
+
+/* ===== ТЕМЫ ===== */
+[data-theme="dark"]{--ink:#E9F1EC;--ink2:#B7C7BF;--muted:#8A9B93;--bg:#0E1512;--panel:#161F1B;--soft:#1B2621;
+ --line:#27332E;--line2:#222D28;--green:#3FBF8C;--green-d:#6BD3A8;--green-soft:#163025;--green-line:#25493A;
+ --blue:#6C9BF5;--blue-soft:#17263F;--amber:#D9A34E;--amber-soft:#33280F;--amber-line:#4C3A16;
+ --red:#E8756B;--red-soft:#3A1D1A;--sh:0 1px 2px rgba(0,0,0,.3),0 12px 32px -14px rgba(0,0,0,.6)}
+[data-theme="dark"]{--muted:#8A9B93}
+[data-theme="dark"] .top{background:rgba(14,21,18,.85)}
+[data-theme="dark"] .paper{background:#fff;color:#111}
+[data-theme="dark"] .paper th{background:#F2F5F3}
+[data-theme="dark"] .xt input,[data-theme="dark"] .xt select,[data-theme="dark"] .fld input,
+[data-theme="dark"] .fld select{color:var(--ink)}
+[data-theme="dark"] .doci{background:var(--panel)}
+[data-theme="dark"] .actbox{background:linear-gradient(180deg,var(--green-soft),var(--panel))}
+
+[data-theme="indigo"]{--green:#4F46E5;--green-d:#3730A3;--green-soft:#EEF0FE;--green-line:#D3D6FB;--lime:#A5B4FC;
+ --bg:#F4F5FA;--soft:#F8F9FD;--line:#E6E8F2;--line2:#EEF0F7}
+[data-theme="indigo"] .lhero{background:linear-gradient(155deg,#171633,#232152 55%,#4F46E5 150%)}
+[data-theme="indigo"] .scard{background:linear-gradient(155deg,#232152,#4F46E5)}
+
+[data-theme="sand"]{--green:#B0710F;--green-d:#875609;--green-soft:#FBF0DC;--green-line:#EDDCB6;--lime:#E8C583;
+ --bg:#F7F4EE;--panel:#FFFDF9;--soft:#FBF8F1;--line:#ECE5D8;--line2:#F3EEE4;--ink:#1F1A11;--ink2:#42392A;--muted:#7A6F5C}
+[data-theme="sand"] .lhero{background:linear-gradient(155deg,#241C0E,#3A2C12 55%,#B0710F 150%)}
+[data-theme="sand"] .scard{background:linear-gradient(155deg,#3A2C12,#B0710F)}
+.topsel{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:6px 9px;font-size:12.5px;font-weight:600;color:var(--ink)}
+
+@media(max-width:980px){
+ #login{grid-template-columns:1fr}.lhero{display:none}
+ .app{grid-template-columns:1fr}
+ .side{position:fixed;left:-270px;z-index:100;transition:left .2s;box-shadow:var(--sh)}
+ .side.open{left:0}
+ .kpis{grid-template-columns:1fr 1fr}.grid2,.docgrid,.f2{grid-template-columns:1fr}
+ .mbtn{display:inline-flex!important}
+}
+.mbtn{display:none;border:1px solid var(--line);background:#fff;border-radius:10px;width:38px;height:38px;align-items:center;justify-content:center;font-size:18px}
+@media print{.side,.top,.tabs,.trk,.no-print,.actbox{display:none!important}.app{grid-template-columns:1fr}.cont{padding:0}.paper{border:0;box-shadow:none}}
 </style>
 </head>
 <body>
+<div id="toast"></div>
 
-<!-- ============ LOGIN ============ -->
 <div id="login">
-  <div class="login-hero">
-    <div class="lh-brand">
-      <span class="gem"></span> GemLab
-    </div>
-    <div class="lh-mid">
-      <h1>Сертифицированная точность, автоматизированный workflow</h1>
-      <p>Единый портал для приёмки грузов, экспертизы драгоценных металлов и камней, оформления разрешительных документов и выдачи — для клиентов и лаборатории.</p>
-      <div class="lh-feats">
-        <div class="lh-feat"><span class="fic">◆</span> Сквозной путь: заявка → СВХ → НИП Кеден → экспертиза → выдача</div>
-        <div class="lh-feat"><span class="fic">⇄</span> Интеграции с НИП «Кеден» и системой техрегулирования</div>
-        <div class="lh-feat"><span class="fic">✓</span> Юридически значимые документы и подпись ЭЦП</div>
-      </div>
-    </div>
-    <div class="lh-foot">Прототип · разработка SoftHubs · импорт и экспорт</div>
+  <div class="lhero" id="loginHero">
+    <div class="lbrand"><span id="g1"></span> GemLab</div>
+    <div class="slides" id="loginSlides"></div>
+    <div class="hdots" id="loginDots"></div>
+    <div class="hnav"><button class="harr" onclick="goSlide(SLIDE-1,1)">‹</button><button class="harr" onclick="goSlide(SLIDE+1,1)">›</button></div>
+    <div class="lfoot">Прототип · SoftHubs.AI · этап 1, без гос-интеграций</div>
   </div>
-
-  <div class="login-form">
-    <div class="login-card">
-      <h2 class="lc-h">Вход в систему</h2>
-      <p class="lc-s">Роль определяется автоматически по вашей учётной записи.</p>
-      <div class="lf"><label>Эл. почта</label><input id="lemail" value="company@aurum-trade.kz"></div>
-      <div class="lf"><label>Пароль</label><input type="password" value="••••••••"></div>
-      <button class="btn-login" onclick="loginByEmail()">Войти</button>
-      <div class="lc-div">демо-вход</div>
-      <div class="demo-btns">
-        <button class="demo-btn cl" onclick="login('client')">
-          <span class="da">AT</span><span><span class="dt">Клиент · Aurum Trade</span><br><span class="dd">кабинет компании-импортёра</span></span><span class="arr">→</span>
-        </button>
-        <button class="demo-btn lab" onclick="login('admin')">
-          <span class="da">ИЛ</span><span><span class="dt">Лаборатория · оператор</span><br><span class="dd">приёмка, экспертиза, оформление</span></span><span class="arr">→</span>
-        </button>
-      </div>
+  <div class="lform"><div class="lcard">
+    <div class="lprefs">
+      <select class="topsel" id="langSel2" onchange="setLang(this.value)"><option value="ru">Рус</option><option value="kk">Қаз</option><option value="en">Eng</option></select>
+      <select class="topsel" id="themeSel2" onchange="setTheme(this.value)"><option value="light">☀ Светлая</option><option value="dark">🌙 Тёмная</option><option value="indigo">◆ Индиго</option><option value="sand">◈ Песочная</option></select>
     </div>
-  </div>
+    <h2>Вход в систему</h2><p class="s">Роль определяется по учётной записи.</p>
+    <div class="fld"><label>Эл. почта</label><input id="em" value="expert@gemlab.kz"></div>
+    <div class="fld"><label>Пароль</label><input type="password" value="••••••••"></div>
+    <button class="blogin" onclick="login('lab')">Войти</button>
+    <div class="ldiv">демо-вход</div>
+    <button class="dbtn" onclick="login('lab')"><span class="a">ИЛ</span><span><span class="t">Лаборатория · эксперт</span><br><span class="d">полный доступ: приём, экспертиза, документы</span></span></button>
+    <button class="dbtn cl" onclick="login('client')"><span class="a">AT</span><span><span class="t">Клиент · Aurum Trade</span><br><span class="d">свои заявки и готовые документы</span></span></button>
+  </div></div>
 </div>
 
-<!-- ============ APP ============ -->
-<div class="app hide" id="appRoot">
-  <aside class="sidebar" id="sidebar">
-    <div class="brand">
-      <span class="gem"></span>
-      <div><div class="bt">GemLab</div><div class="bs" id="brandRole">Кабинет</div></div>
-    </div>
+<div class="app hide" id="app">
+  <aside class="side" id="side">
+    <div class="brand"><span id="g2"></span><div><div class="bt">GemLab</div><div class="bs" id="brole">Лаборатория</div></div></div>
     <nav class="nav" id="nav"></nav>
-    <div class="side-card">
-      <div class="sc-t">Нужна помощь?</div>
-      <div class="sc-d">Поддержка лаборатории по будням 09:00–18:00</div>
-    </div>
+    <div class="scard"><div class="t">Демо-данные</div><div class="d">Изменения сохраняются в браузере.</div>
+      <button onclick="resetAll()" id="resetBtn">Сбросить к исходным</button></div>
   </aside>
-
   <div class="main">
-    <div class="topbar">
-      <button class="menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">≡</button>
-      <div class="crumb" id="crumb"></div>
-      <div class="spacer"></div>
-      <div class="search">⌕ <input placeholder="Поиск по №, бренду, ИИН…"></div>
-      <div class="u-menu">
-        <button class="u-chip" onclick="document.getElementById('udrop').classList.toggle('hide')">
-          <span class="av" id="uav">AT</span><span id="uname">Aurum Trade</span> ▾
-        </button>
-        <div class="u-drop hide" id="udrop">
-          <button onclick="logout()">⏻ Выйти из системы</button>
-        </div>
-      </div>
+    <div class="top">
+      <button class="mbtn" onclick="document.getElementById('side').classList.toggle('open')">≡</button>
+      <div class="crumb" id="crumb"></div><div class="sp"></div>
+      <select class="topsel no-print" id="langSel" onchange="setLang(this.value)">
+        <option value="ru">Рус</option><option value="kk">Қаз</option><option value="en">Eng</option></select>
+      <select class="topsel no-print" id="themeSel" onchange="setTheme(this.value)">
+        <option value="light">☀ Светлая</option><option value="dark">🌙 Тёмная</option>
+        <option value="indigo">◆ Индиго</option><option value="sand">◈ Песочная</option></select>
+      <div class="uchip"><span class="av" id="uav">ЧГ</span><span id="unm">Чуланова Г.К.</span></div>
+      <button class="btn sm no-print" id="logoutBtn" onclick="logout()" title="Выйти">⏻</button>
     </div>
-    <div class="content" id="content"></div>
+    <div class="cont" id="cont"></div>
   </div>
 </div>
 
 <script>
-/* gem marks */
-const GEM_LIGHT=`<svg class="g" width="26" height="26" viewBox="0 0 32 32" fill="none"><path d="M9 4h14l6 8-13 16L3 12z" fill="#62D99A"/><path d="M9 4h14l-7 8zM3 12h26M16 12l-7-8M16 12l7-8M16 28l-7-16M16 28l7-16" stroke="#0B2018" stroke-width="1.1" stroke-linejoin="round" opacity=".55"/></svg>`;
-const GEM_DARK=`<svg class="g" width="30" height="30" viewBox="0 0 32 32" fill="none"><path d="M9 4h14l6 8-13 16L3 12z" fill="#0E9F6E"/><path d="M3 12h26M16 12l-7-8M16 12l7-8M16 28l-7-16M16 28l7-16" stroke="#fff" stroke-width="1.1" stroke-linejoin="round" opacity=".7"/></svg>`;
-document.querySelectorAll('.gem')[0].innerHTML=GEM_LIGHT;
-document.querySelectorAll('.gem')[1].innerHTML=GEM_DARK;
+/* ===================== ИКОНКИ ===================== */
+document.getElementById('g1').innerHTML='<svg width="26" height="26" viewBox="0 0 32 32" fill="none"><path d="M9 4h14l6 8-13 16L3 12z" fill="#62D99A"/><path d="M3 12h26M16 12l-7-8M16 12l7-8M16 28l-7-16M16 28l7-16" stroke="#0B2018" stroke-width="1.1" opacity=".5"/></svg>';
+document.getElementById('g2').innerHTML='<svg width="30" height="30" viewBox="0 0 32 32" fill="none"><path d="M9 4h14l6 8-13 16L3 12z" fill="#0E9F6E"/><path d="M3 12h26M16 12l-7-8M16 12l7-8M16 28l-7-16M16 28l7-16" stroke="#fff" stroke-width="1.1" opacity=".7"/></svg>';
 
-/* ---------- DATA ---------- */
-const STAGES=[
-  {key:'submitted',nm:'Заявка',sm:'создана'},
-  {key:'accepted',nm:'Принята',sm:'лабораторией'},
-  {key:'received',nm:'Приёмка СВХ',sm:'сверка мест'},
-  {key:'keden_mvh',nm:'НИП Кеден',sm:'МВХ · краткий №',intg:'КЕДЕН'},
-  {key:'expertise',nm:'Экспертиза',sm:'отработка'},
-  {key:'docs',nm:'Документы',sm:'протокол/закл.',intg:'TECHREG'},
-  {key:'permit',nm:'Госакт',sm:'разреш. док-т',intg:'КЕДЕН'},
-  {key:'declar',nm:'Декларация',sm:'ИМ 40 · выпуск',intg:'КЕДЕН'},
-  {key:'released',nm:'Выдача',sm:'груз выдан'},
-];
-const stIdx=k=>STAGES.findIndex(s=>s.key===k);
-const STATUS={submitted:{cls:'s-new',t:'Новая'},accepted:{cls:'s-prog',t:'Принята'},received:{cls:'s-prog',t:'На СВХ'},keden_mvh:{cls:'s-prog',t:'Размещена'},expertise:{cls:'s-prog',t:'Экспертиза'},docs:{cls:'s-prog',t:'Документы'},permit:{cls:'s-wait',t:'Ожидает госакт'},declar:{cls:'s-wait',t:'Декларация'},released:{cls:'s-done',t:'Выдан'}};
-
-const APPS=[
-  {id:'GL-2406-018',client:'Aurum Trade',dir:'imp',brand:'Cartier (украшения)',metal:'Au 750 · бриллианты',places:4,weight:'2,38 кг',awb:'020-44781923',invoice:'INV-CT-8841 · 312 400 USD',stage:'expertise',created:'10.06.2026',shortNo:'ALA-МВХ-0457/26',courier:false,
-   docs:[{n:'Акт таможенного наблюдения',d:'загружен клиентом'},{n:'Авианакладная (master + house)',d:'загружена'},{n:'Инвойс / спецификация',d:'загружен'}],
-   tl:[{t:'Заявка создана клиентом',m:'10.06 · 09:14'},{t:'Заявка принята · назначен инспектор',m:'10.06 · 11:02'},{t:'Груз принят на СВХ · 4 места, пломбы целые',m:'11.06 · 15:40'},{t:'Размещение в НИП Кеден (МВХ) · краткий № ALA-МВХ-0457/26',m:'11.06 · 17:20'},{t:'Вскрытие, сортировка по бренду · начата экспертиза',m:'12.06 · 10:05',cur:true}]},
-  {id:'GL-2406-021',client:'Aurum Trade',dir:'imp',brand:'Свободная партия (лом Au)',metal:'Au 585 · лом',places:2,weight:'5,10 кг',awb:'020-44790155',invoice:'SPEC-2206 · 184 000 USD',stage:'submitted',created:'14.06.2026',shortNo:'—',courier:true,
-   docs:[{n:'Справка курьерской компании',d:'загружена'},{n:'Авианакладная',d:'загружена'},{n:'Инвойс / спецификация',d:'ожидается'}],
-   tl:[{t:'Заявка создана клиентом',m:'14.06 · 18:30',cur:true}]},
-  {id:'GL-2405-994',client:'Tau Mining KZ',dir:'exp',brand:'Аффинированное золото (слитки)',metal:'Au 999,9 · слитки',places:1,weight:'12,00 кг',awb:'020-44755031',invoice:'EXP-TM-554 · 1 040 000 USD',stage:'declar',created:'02.06.2026',shortNo:'ALA-МВХ-0390/26',courier:false,
-   docs:[{n:'Протокол испытаний',d:'оформлен · ИЛ'},{n:'Экспертное заключение',d:'оформлено · ИЛ'},{n:'Акт государственного контроля',d:'одобрен · НИП Кеден'}],
-   tl:[{t:'Заявка принята',m:'02.06 · 10:00'},{t:'Экспертиза завершена · документы оформлены',m:'05.06 · 16:20'},{t:'Госакт одобрен в НИП Кеден',m:'07.06 · 12:10'},{t:'Согласование декларации ИМ 40 · статус «выпущено»',m:'09.06 · 14:45',cur:true}]},
-  {id:'GL-2405-961',client:'Almaty Jewelry House',dir:'imp',brand:'Tiffany & Co.',metal:'Pt 950 · сапфиры',places:3,weight:'1,72 кг',awb:'020-44712098',invoice:'INV-TF-3390 · 268 700 USD',stage:'released',created:'21.05.2026',shortNo:'ALA-МВХ-0361/26',courier:false,
-   docs:[{n:'Протокол испытаний',d:'выдан'},{n:'Экспертное заключение',d:'выдано'},{n:'Акт государственного контроля',d:'одобрен'},{n:'Декларация ИМ 40',d:'заверена · статус зелёный'}],
-   tl:[{t:'Заявка принята',m:'21.05'},{t:'Экспертиза · документы оформлены',m:'25.05'},{t:'Госакт одобрен',m:'27.05'},{t:'Декларация ИМ 40 заверена',m:'29.05'},{t:'Груз выдан клиенту · отчёт в ДГД',m:'30.05 · 11:30',cur:true}]},
-];
-
-let ROLE='client',VIEW='dash',CUR=null,FILTER='all';
-
-const NAVS={
-  client:[{v:'dash',ic:'▤',t:'Мои заявки'},{v:'new',ic:'＋',t:'Новая заявка'},{v:'docs',ic:'❑',t:'Документы'}],
-  admin:[{v:'dash',ic:'▦',t:'Все заявки',badge:String(APPS.length)},{v:'svh',ic:'▣',t:'Приёмка СВХ'},{v:'intg',ic:'⇄',t:'Интеграции'},{v:'report',ic:'▥',t:'Отчёт в ДГД'}]
+/* ===================== СПРАВОЧНИКИ ===================== */
+const TYPES={
+ imp:{n:'Импорт',cls:'imp',gov:['keden','techreg'],docs:['prilozh','protokol','zakl','akt','kvit']},
+ svh:{n:'Импорт · СВХ',cls:'svh',gov:['keden','techreg','dht'],docs:['prilozh','protokol','zakl','akt','kvit']},
+ rea:{n:'Реализаторы РК',cls:'rea',gov:['techreg'],docs:['prilozh','protokol','zakl','akt','kvit']},
+ fiz:{n:'Физические лица',cls:'fiz',gov:[],docs:['prilozh','protokol','akt','kvit']},
+ exp:{n:'Экспорт',cls:'exp',gov:['keden','techreg'],docs:['prilozh','protokol','zakl','akt','kvit']}
 };
+const GOVN={keden:'НИП «Кеден»',techreg:'techreg / ektrm',dht:'ДХТ'};
+const STAGES=[
+ {k:'zayav',n:'Заявление',s:'принято',act:'Принять заявление',role:'oper'},
+ {k:'kvit',n:'Квитанция',s:'выписана',act:'Выписать квитанцию',role:'oper'},
+ {k:'priem',n:'Приём изделий',s:'сверка',act:'Принять изделия',role:'spec'},
+ {k:'oprob',n:'Опробование',s:'РФС',act:'Начать опробование',role:'exp'},
+ {k:'kleim',n:'Клеймение',s:'/ пломба',act:'Зафиксировать клеймение',role:'exp'},
+ {k:'prilozh',n:'Замеры',s:'приложение',act:'Внести замеры',role:'exp'},
+ {k:'doc',n:'Документы',s:'комплект',act:'Сформировать документы',role:'kom'},
+ {k:'gov',n:'Гос-этапы',s:'этап 2',gov:1,act:'Отметить гос-этапы',role:'oper'},
+ {k:'vydacha',n:'Выдача',s:'и оплата',act:'Выдать и закрыть',role:'oper'}
+];
+const ROLES={oper:{n:'Оператор приёма',c:'#2563EB',sc:'#E7EEFD'},
+ spec:{n:'Специалист лаборатории',c:'#6B3FC9',sc:'#EDE7FB'},
+ exp:{n:'Эксперт',c:'#0E9F6E',sc:'#E3F6EC'},
+ kom:{n:'Комиссия (3 чел.)',c:'#B0710F',sc:'#FBEFD7'}};
+const si=k=>STAGES.findIndex(s=>s.k===k);
+const STT={zayav:['n','Новая'],kvit:['p','Квитанция'],priem:['p','Приём'],oprob:['p','Опробование'],
+ kleim:['p','Клеймение'],prilozh:['p','Замеры'],doc:['p','Документы'],gov:['w','Гос-этапы'],vydacha:['o','Выдана']};
+const METALS={'Золото':[375,500,585,750,958,999],'Платина':[850,900,950],'Серебро':[800,830,875,925,960,999]};
+const normOf=p=>`${(p/10).toFixed(1).replace('.',',')}–${(p/10+0.5).toFixed(1).replace('.',',')}`;
+const LAB={nm:'ТОО «ЦНЭ ДМиДК» Испытательная лаборатория',kz:'БМАТ ТСО Сынақ зертханасы ЖШС',
+ adr:'г. Алматы, пр. Н. Назарбаев, 116',att:'№ KZ.Т.02.3114 от 04 июня 2026 г.',bin:'190840007357'};
+const ND='СТ РК 967-2018; ГОСТ 30649-99; МВИ №KZ.06.01.00715-2024';
+const METOD='рентгенофлуоресцентный (РФС)';
+const NDS=0.16;
 
-/* ---------- AUTH ---------- */
-function loginByEmail(){
-  const e=document.getElementById('lemail').value.toLowerCase();
-  login(e.includes('lab')||e.includes('cne')||e.includes('gemlab')?'admin':'client');
-}
-function login(role){
-  ROLE=role;VIEW='dash';CUR=null;FILTER='all';
-  document.getElementById('login').classList.add('hide');
-  document.getElementById('appRoot').classList.remove('hide');
-  const isC=role==='client';
-  document.getElementById('uname').textContent=isC?'Aurum Trade':'Оператор · Б. Серик';
-  document.getElementById('uav').textContent=isC?'AT':'БС';
-  document.getElementById('brandRole').textContent=isC?'Кабинет компании':'Лаборатория · ИЛ';
-  renderNav();render();window.scrollTo(0,0);
-}
-function logout(){
-  document.getElementById('udrop').classList.add('hide');
-  document.getElementById('appRoot').classList.add('hide');
-  document.getElementById('login').classList.remove('hide');
+/* ===================== БАЗОВЫЕ ДАННЫЕ ===================== */
+function seed(){return{
+ counters:{zakl:278,protokol:388,akt:134,kvit:361,app:361},
+ komissiya:[{fio:'Чуланова Г.К.',dol:'Специалист 1 категории'},
+            {fio:'Спагалиев Н.А.',dol:'Геммолог'},
+            {fio:'Кисамбиева Ш.К.',dol:'Специалист 1 категории'}],
+ tarif:[{n:'Изделия с камнями (от 1 до 50 шт)',price:19500,mode:'always'},
+        {n:'Экспертное заключение',price:5000,mode:'doc',doc:'zakl'},
+        {n:'Акт экспертизы',price:2500,mode:'doc',doc:'akt'},
+        {n:'Протокол испытаний',price:2500,mode:'doc',doc:'protokol',qty:2},
+        {n:'Акт госконтроля',price:20000,mode:'gov'}],
+ apps:[
+  {id:'GL-2026-0360',type:'imp',client:'Aurum Trade',bin:'190840007357',izg:'Van Cleef & Arpels / Cartier',
+   invoice:'INV-VCA-8841',zayavl:'27.07.2026',kvitNo:'360',kvitDate:'31.07.2026',stage:'prilozh',generated:false,
+   cond:{temp:'25,1',vlaga:'29,1',davl:'92',napr:'220',chast:'50'},nums:{zakl:'277',protokol:'387',akt:'133'},
+   predyav:'Брокер · Сериков Б., доверенность №14 от 20.07.2026',
+   samples:[
+    {art:'VCARN19000',ind:'JE493234',nm:'КОЛЬЕ Magic Alhambra, перламутр',qty:1,mass:72.31,metalMass:56.40,met:'Золото',proba:750,m1:75.13,m2:75.15,vst:'перламутр',cnt:0,kar:0,country:'Германия'},
+    {art:'CRB6048116',ind:'QER193',nm:'Браслет JUSTE UN CLOU',qty:1,mass:30.66,metalMass:30.66,met:'Золото',proba:750,m1:75.07,m2:75.11,vst:'',cnt:0,kar:0,country:'Франция'},
+    {art:'CRB6062517',ind:'XJT849',nm:'Браслет JUSTE UN CLOU',qty:1,mass:10.14,metalMass:10.14,met:'Золото',proba:750,m1:75.12,m2:75.09,vst:'',cnt:0,kar:0,country:'Франция'},
+    {art:'ARP6OB00',ind:'JH011384',nm:'КУЛОН А ШЕВАЛЬ, платина',qty:1,mass:21.54,metalMass:17.896,met:'Платина',proba:950,m1:95.02,m2:95.06,vst:'Бриллиант',cnt:34,kar:13.509,country:'Франция'}],
+   kleim:[{met:'Золото',opr:3,cnt:6,proba:750,sht:3,ott:3},{met:'Платина',opr:1,cnt:2,proba:950,sht:1,ott:1}],
+   gov:{},files:['Заявление.pdf','Инвойс VCA-8841.pdf','Доверенность №14.pdf'],
+   sd:{zayav:'27.07.2026 09:14',kvit:'31.07.2026 10:02',priem:'31.07.2026 11:20',oprob:'31.07.2026 14:05',kleim:'31.07.2026 15:30'},
+   hist:[['Заявление принято','27.07.2026 09:14'],['Квитанция №360 выписана','31.07.2026 10:02'],
+         ['Изделия приняты, 4 образца','31.07.2026 11:20'],['Опробование РФС проведено','31.07.2026 14:05'],
+         ['Клеймение выполнено','31.07.2026 15:30']]},
+  {id:'GL-2026-0361',type:'svh',client:'Almaty Jewelry House',bin:'051140004521',izg:'Tiffany & Co.',
+   invoice:'INV-TF-3390',zayavl:'29.07.2026',kvitNo:'361',kvitDate:'01.08.2026',stage:'oprob',generated:false,
+   cond:{temp:'24,8',vlaga:'30,2',davl:'92',napr:'220',chast:'50'},nums:{zakl:'278',protokol:'388',akt:'134'},
+   predyav:'Клиент',samples:[
+    {art:'TF-5521',ind:'TA110023',nm:'Кольцо с сапфиром',qty:1,mass:8.42,metalMass:7.10,met:'Платина',proba:950,m1:0,m2:0,vst:'Сапфир',cnt:1,kar:2.15,country:'США'},
+    {art:'TF-5522',ind:'TA110024',nm:'Серьги',qty:2,mass:12.30,metalMass:12.30,met:'Золото',proba:750,m1:0,m2:0,vst:'',cnt:0,kar:0,country:'США'}],
+   kleim:[],gov:{},files:['Заявление.pdf','Инвойс TF-3390.pdf'],
+   sd:{zayav:'29.07.2026 10:00',kvit:'01.08.2026 09:15',priem:'01.08.2026 10:40'},
+   hist:[['Заявление принято','29.07.2026 10:00'],['Квитанция №361 выписана','01.08.2026 09:15'],['Изделия приняты, 2 образца','01.08.2026 10:40']]},
+  {id:'GL-2026-0357',type:'fiz',client:'Сериков Б.',bin:'ИИН 870512300123',izg:'—',invoice:'—',
+   zayavl:'23.07.2026',kvitNo:'357',kvitDate:'23.07.2026',stage:'vydacha',generated:true,
+   cond:{temp:'25,0',vlaga:'28,5',davl:'92',napr:'220',chast:'50'},nums:{protokol:'384',akt:'130'},
+   predyav:'Клиент',samples:[
+    {art:'—',ind:'—',nm:'Кольцо обручальное',qty:2,mass:6.80,metalMass:6.80,met:'Золото',proba:585,m1:58.62,m2:58.58,vst:'',cnt:0,kar:0,country:'—'}],
+   kleim:[{met:'Золото',opr:2,cnt:2,proba:585,sht:2,ott:2}],gov:{},files:['Заявление.pdf'],
+   sd:{zayav:'23.07.2026 11:00',kvit:'23.07.2026 11:10',priem:'23.07.2026 11:20',oprob:'23.07.2026 13:00',kleim:'23.07.2026 14:00',prilozh:'23.07.2026 14:20',doc:'23.07.2026 15:00',gov:'23.07.2026 15:10',vydacha:'23.07.2026 16:30'},
+   hist:[['Заявление принято','23.07.2026 11:00'],['Квитанция №357 выписана','23.07.2026 11:10'],
+         ['Изделия приняты','23.07.2026 11:20'],['Опробование проведено','23.07.2026 13:00'],
+         ['Клеймение выполнено','23.07.2026 14:00'],['Замеры внесены','23.07.2026 14:20'],
+         ['Документы сформированы','23.07.2026 15:00'],['Выдано клиенту','23.07.2026 16:30']]}
+ ]};
 }
 
-function renderNav(){
-  document.getElementById('nav').innerHTML='<div class="nav-label">'+(ROLE==='client'?'Кабинет':'Операции')+'</div>'+
-   NAVS[ROLE].map(n=>`<a href="#" class="${VIEW===n.v?'active':''}" onclick="go('${n.v}');return false"><span class="ic">${n.ic}</span>${n.t}${n.badge?`<span class="badge">${n.badge}</span>`:''}</a>`).join('');
-}
-function go(v){VIEW=v;CUR=null;document.getElementById('sidebar').classList.remove('open');renderNav();render()}
-function open(id){CUR=id;VIEW='detail';render();window.scrollTo(0,0)}
+/* ===================== ХРАНИЛИЩЕ ===================== */
+const KEY='gemlab.proto.v3';
+let DB=null;
+function load(){try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}return seed()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}
+DB=load();
+function resetAll(){if(confirm('Сбросить все данные к исходному состоянию?')){DB=seed();save();go('dash');toast('Данные сброшены')}}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200)}
 
-/* ---------- RENDER ---------- */
-function render(){
-  const c=document.getElementById('content'),crumb=document.getElementById('crumb');
-  if(VIEW==='detail'){c.innerHTML=detailView(APPS.find(a=>a.id===CUR));crumb.innerHTML=`<b>${ROLE==='client'?'Мои заявки':'Все заявки'}</b> / ${CUR}`;return}
-  crumb.innerHTML=`<b>${ROLE==='client'?'Кабинет компании':'Операции лаборатории'}</b>`;
-  c.innerHTML={dash:dashView,new:newAppView,docs:docsView,svh:svhView,intg:intgView,report:reportView}[VIEW]();
-}
-function visibleApps(){
-  let l=ROLE==='client'?APPS.filter(a=>a.client==='Aurum Trade'):APPS.slice();
-  if(FILTER==='imp')l=l.filter(a=>a.dir==='imp');
-  if(FILTER==='exp')l=l.filter(a=>a.dir==='exp');
-  if(FILTER==='active')l=l.filter(a=>a.stage!=='released');
-  return l;
-}
-function dashView(){
-  const list=visibleApps(),all=ROLE==='client'?APPS.filter(a=>a.client==='Aurum Trade'):APPS;
-  const active=all.filter(a=>a.stage!=='released').length,waitDocs=all.filter(a=>a.stage==='submitted').length,
-        inExp=all.filter(a=>['expertise','docs','permit'].includes(a.stage)).length,done=all.filter(a=>a.stage==='released').length;
-  const kpi=(l,v,d,dot)=>`<div class="kpi"><div class="l"><span class="dot" style="background:${dot}"></span>${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;
-  return `<div class="page-head"><div><h1>${ROLE==='client'?'Мои заявки на экспертизу':'Заявки в работе'}</h1>
-    <p>${ROLE==='client'?'Отслеживайте груз от подачи заявки до выдачи документов':'Сквозной контроль: приёмка → Кеден → экспертиза → разрешительные документы → выдача'}</p></div>
-    <div class="spacer"></div>${ROLE==='client'?'<button class="btn btn-green" onclick="go(\'new\')">＋ Новая заявка</button>':'<button class="btn">Экспорт реестра</button>'}</div>
-  <div class="kpis">${kpi('Активные',active,'в работе сейчас','var(--blue)')}${kpi('Ждут документов',waitDocs,'от клиента','var(--amber)')}${kpi('На экспертизе',inExp,'включая оформление','var(--green)')}${kpi('Выдано',done,'за период','var(--green-d)')}</div>
-  <div class="panel"><div class="panel-head"><h3>Реестр заявок</h3><div class="spacer"></div><div class="filters">
-    ${['all|Все','active|Активные','imp|Импорт','exp|Экспорт'].map(f=>{const[k,t]=f.split('|');return `<button class="chipfilter ${FILTER===k?'on':''}" onclick="FILTER='${k}';render()">${t}</button>`}).join('')}
-  </div></div>
-  <table><thead><tr><th>№ / создана</th>${ROLE==='admin'?'<th>Клиент</th>':''}<th>Груз</th><th>Места / вес</th><th>Этап</th><th>Статус</th></tr></thead><tbody>
-    ${list.map(a=>`<tr class="row" onclick="open('${a.id}')"><td><div class="id-cell">${a.id}</div><div class="sub">${a.created}</div></td>
-      ${ROLE==='admin'?`<td>${a.client}</td>`:''}
-      <td><span class="dir ${a.dir}">${a.dir==='imp'?'ИМПОРТ':'ЭКСПОРТ'}</span> <span class="sub">${a.brand}</span><br><span class="sub">${a.metal}</span></td>
-      <td>${a.places} мест<br><span class="sub">${a.weight}</span></td>
-      <td><span class="sub">${stIdx(a.stage)+1}/9 · ${STAGES[stIdx(a.stage)].nm}</span></td>
-      <td><span class="st ${STATUS[a.stage].cls}"><span class="d"></span>${STATUS[a.stage].t}</span></td></tr>`).join('')}
-  </tbody></table></div>`;
-}
-function tracker(stage){const cur=stIdx(stage);
-  return `<div class="tracker"><div class="tracker-row">${STAGES.map((s,i)=>{const cls=i<cur?'done':i===cur?'active':'',ic=i<cur?'✓':(i+1);
-    return `<div class="step ${cls}"><div class="bar"></div>${s.intg?`<span class="intg ${s.intg==='TECHREG'?'tr':''}">${s.intg}</span>`:''}<div class="node">${ic}</div><div class="nm">${s.nm}</div><div class="sm">${s.sm}</div></div>`}).join('')}</div></div>`;
-}
-function detailView(a){const cur=stIdx(a.stage);
-  const docHtml=a.docs.map(d=>`<div class="doc-row"><div class="doc-ic">PDF</div><div><div class="dn">${d.n}</div><div class="dd">${d.d}</div></div><div class="spacer"></div>${d.d.includes('ожид')?'<span class="st s-wait"><span class="d"></span>ожидается</span>':'<button class="btn btn-sm">Скачать</button>'}</div>`).join('');
-  return `<button class="back" onclick="go('dash')">← К реестру заявок</button>
-  <div class="page-head"><div><h1>${a.id}</h1><p><span class="dir ${a.dir}">${a.dir==='imp'?'ИМПОРТ':'ЭКСПОРТ'}</span> ${a.brand} · ${a.client}</p></div>
-  <div class="spacer"></div><span class="st ${STATUS[a.stage].cls}" style="font-size:13px;padding:7px 15px"><span class="d"></span>${STATUS[a.stage].t}</span></div>
-  ${tracker(a.stage)}${ROLE==='admin'?adminActionBox(a):''}
-  <div class="detail-grid"><div style="display:flex;flex-direction:column;gap:18px">
-    <div class="panel"><div class="panel-head"><h3>Документы по грузу</h3>${ROLE==='client'?'<div class="spacer"></div><button class="btn btn-sm">＋ Загрузить</button>':''}</div><div style="padding:4px 19px 8px">${docHtml}</div></div>
-    <div class="panel"><div class="panel-head"><h3>Будущая функция · протокол экспертизы</h3></div><div style="padding:16px 19px;color:var(--muted);font-size:13px">🎥 Здесь появится запись процесса оценки, фото взвешивания и замеры пробы — с привязкой к протоколу испытаний. Клиент сможет посмотреть, как именно проводилась экспертиза.</div></div>
+/* ===================== СОСТОЯНИЕ ===================== */
+let ROLE='lab',VIEW='dash',CUR=null,TAB='obsh',DOC='prilozh',FILT='all',Q='';
+const A=()=>DB.apps.find(a=>a.id===CUR);
+const NAVL={lab:[{v:'dash',i:'▦',t:'Заявки'},{v:'proc',i:'◈',t:'Процесс'},{v:'rep',i:'▤',t:'Отчёты'},{v:'new',i:'＋',t:'Новая заявка'},{v:'tarif',i:'₸',t:'Тарифы'},{v:'komis',i:'☰',t:'Комиссия'}],
+ client:[{v:'dash',i:'▤',t:'Мои заявки'},{v:'new',i:'＋',t:'Новая заявка'}]};
+
+function login(r){stopSlides();ROLE=r;VIEW='dash';CUR=null;
+ document.getElementById('login').classList.add('hide');
+ document.getElementById('app').classList.remove('hide');
+ document.getElementById('brole').textContent=r==='lab'?'Лаборатория · ИЛ':'Кабинет клиента';
+ document.getElementById('unm').textContent=r==='lab'?'Чуланова Г.К.':'Aurum Trade';
+ document.getElementById('uav').textContent=r==='lab'?'ЧГ':'AT';
+ applyPrefs();nav();render();window.scrollTo(0,0)}
+function nav(){document.getElementById('nav').innerHTML='<div class="nl">'+L(ROLE==='lab'?'Операции':'Кабинет')+'</div>'+
+ NAVL[ROLE].map(n=>`<a href="#" class="${VIEW===n.v?'on':''}" onclick="go('${n.v}');return false"><span class="ic">${n.i}</span>${L(n.t)}${n.v==='dash'?`<span class="bd">${visible().length}</span>`:''}</a>`).join('')}
+function go(v){VIEW=v;CUR=null;document.getElementById('side').classList.remove('open');nav();render();window.scrollTo(0,0)}
+function openApp(id){CUR=id;VIEW='card';TAB='obsh';render();window.scrollTo(0,0)}
+function setTab(t){TAB=t;render()}
+function visible(){let l=ROLE==='lab'?DB.apps.slice():DB.apps.filter(a=>a.client==='Aurum Trade');
+ if(FILT!=='all')l=l.filter(a=>FILT==='act'?a.stage!=='vydacha':a.type===FILT);
+ if(Q.trim()){const q=Q.toLowerCase();l=l.filter(a=>(a.id+a.client+a.izg+a.invoice).toLowerCase().includes(q))}
+ return l}
+function render(){const c=document.getElementById('cont'),cr=document.getElementById('crumb');
+
+ if(VIEW==='card'){c.innerHTML=card();cr.innerHTML=`<b>Заявки</b> / ${CUR}`;return}
+ cr.innerHTML=`<b>${L(ROLE==='lab'?'Лаборатория':'Кабинет клиента')}</b>`;
+ c.innerHTML={dash:dash,proc:procV,rep:repV,new:newapp,tarif:tarifV,komis:komisV}[VIEW]();
+ if(VIEW==='dash'){const s=document.getElementById('q');if(s){s.value=Q;s.oninput=e=>{Q=e.target.value;const l=document.getElementById('tbody');if(l)l.innerHTML=rows()}}}
+ nav()}
+
+/* ===================== РАСЧЁТЫ ===================== */
+const avg=s=>+(((+s.m1||0)+(+s.m2||0))/2).toFixed(3);
+const chim=s=>+((+s.metalMass||0)*(+s.proba||0)/1000).toFixed(3);
+function inRange(s){if(!s.m1&&!s.m2)return null;const lo=s.proba/10,hi=s.proba/10+0.5;const v=avg(s);return v>=lo&&v<=hi}
+const measured=a=>a.samples.length&&a.samples.every(s=>+s.m1>0&&+s.m2>0);
+
+/* ===================== DASHBOARD ===================== */
+function rows(){const l=visible();
+ if(!l.length)return `<tr><td colspan="6" style="padding:30px;text-align:center;color:var(--muted)">${L('Заявок не найдено')}</td></tr>`;
+ return l.map(a=>{const T=TYPES[a.type];
+ return `<tr class="row" onclick="openApp('${a.id}')">
+  <td><div class="idc">${a.id}</div><div class="sub">${a.zayavl}</div></td>
+  <td><span class="tag ${T.cls}">${L(T.n)}</span></td>
+  <td>${a.client}<div class="sub">${a.bin}</div></td>
+  <td>${a.samples.length?a.samples.length+' обр.':'—'}<div class="sub">${a.izg||'—'}</div></td>
+  <td><span class="sub">${si(a.stage)+1}/9 · ${L(STAGES[si(a.stage)].n)}</span></td>
+  <td><span class="st ${STT[a.stage][0]}"><span class="d"></span>${L(STT[a.stage][1])}</span></td></tr>`}).join('')}
+function setF(f){FILT=f;render()}
+function dash(){const all=ROLE==='lab'?DB.apps:DB.apps.filter(a=>a.client==='Aurum Trade');
+ const k=(l,v,d,c)=>`<div class="kpi"><div class="l"><span class="dot" style="background:${c}"></span>${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;
+ const F=[['all',L('Все')],['act',L('Активные')],['imp',L('Импорт')],['svh',L('СВХ')],['fiz',L('Физлица')]];
+ return `<div class="ph"><div><h1>${L(ROLE==='lab'?'Заявки':'Мои заявки')}</h1>
+  <p>Пять сценариев на едином маршруте — от заявления до выдачи документов</p></div><div class="sp"></div>
+  <button class="btn g" onclick="go('new')">＋ Новая заявка</button></div>
+ <div class="kpis">
+  ${k(L('Всего'),all.length,'','var(--blue)')}
+  ${k(L('В работе'),all.filter(a=>a.stage!=='vydacha').length,'','var(--amber)')}
+  ${k(L('Готовы документы'),all.filter(a=>a.generated).length,'','var(--green)')}
+  ${k(L('Выдано'),all.filter(a=>a.stage==='vydacha').length,'','var(--green-d)')}</div>
+ <div class="panel"><div class="pnh"><h3>${L('Реестр')}</h3><div class="sp"></div>
+  <input id="q" placeholder="Поиск: №, клиент, бренд…" style="border:1px solid var(--line);border-radius:9px;padding:7px 11px;width:200px;background:var(--soft)">
+  <div style="display:flex;gap:6px">${F.map(f=>`<button class="btn sm" style="${FILT===f[0]?'background:var(--ink);color:#fff;border-color:var(--ink)':''}" onclick="setF('${f[0]}')">${f[1]}</button>`).join('')}</div></div>
+ <table class="t"><thead><tr><th>№</th><th>${L('Тип')}</th><th>${L('Заявитель')}</th><th>${L('Образцы')}</th><th>${L('Этап')}</th><th>${L('Статус')}</th></tr></thead>
+ <tbody id="tbody">${rows()}</tbody></table></div>`}
+
+/* ===================== НОВАЯ ЗАЯВКА ===================== */
+let NT='imp';
+function setNT(t){NT=t;render()}
+function createApp(){
+ const g=id=>document.getElementById(id).value.trim();
+ const cl=g('n_client'),bin=g('n_bin');let bad=false;
+ [['n_client',cl],['n_bin',bin]].forEach(([id,v])=>{const el=document.getElementById(id);
+   if(!v){el.classList.add('err');bad=true}else el.classList.remove('err')});
+ if(bad){toast('Заполните обязательные поля');return}
+ const c=DB.counters;c.app++;c.kvit++;
+ const T=TYPES[NT],nums={};
+ if(T.docs.includes('zakl')){c.zakl++;nums.zakl=String(c.zakl)}
+ c.protokol++;nums.protokol=String(c.protokol);
+ c.akt++;nums.akt=String(c.akt);
+ const d=new Date(),dt=d.toLocaleDateString('ru-RU');
+ const a={id:'GL-2026-'+String(c.app).padStart(4,'0'),type:NT,client:cl,bin:bin,
+  izg:g('n_izg')||'—',invoice:g('n_inv')||'без инвойса',zayavl:dt,kvitNo:String(c.kvit),kvitDate:dt,
+  stage:'kvit',generated:false,cond:{temp:'25,0',vlaga:'29,0',davl:'92',napr:'220',chast:'50'},
+  nums,predyav:g('n_pred')||'Клиент',samples:[],kleim:[],gov:{},files:[],
+  sd:{zayav:new Date().toLocaleString('ru-RU'),kvit:new Date().toLocaleString('ru-RU')},
+  hist:[['Заявление принято',dt],['Квитанция №'+c.kvit+' выписана',dt]]};
+ DB.apps.unshift(a);save();toast('Заявка '+a.id+' создана');openApp(a.id)}
+function newapp(){
+ return `<div class="ph"><div><h1>${L('Новая заявка')}</h1><p>Тип заявки определяет маршрут, комплект документов и расчёт</p></div></div>
+ <div class="panel" style="max-width:800px"><div style="padding:20px">
+  <div style="font-size:12.5px;font-weight:600;margin-bottom:9px">Тип заявки</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:20px">
+  ${Object.entries(TYPES).map(([k,T])=>`<button onclick="setNT('${k}')" style="text-align:left;border:1px solid ${NT===k?'var(--green)':'var(--line)'};background:${NT===k?'var(--green-soft)':'#fff'};border-radius:11px;padding:12px">
+   <b style="font-size:13px">${T.n}</b><div class="sub" style="margin-top:3px">${T.gov.length?'гос-этапы: '+T.gov.map(x=>GOVN[x]).join(', '):'без гос-этапов'} · документов: ${T.docs.length}</div></button>`).join('')}</div>
+  <div class="f2">
+   <div class="fld"><label>Заявитель *</label><input id="n_client" placeholder="наименование или ФИО"></div>
+   <div class="fld"><label>БИН / ИИН *</label><input id="n_bin" placeholder="12 цифр"></div>
+   <div class="fld"><label>Изготовитель / бренд</label><input id="n_izg" placeholder="например, Cartier"></div>
+   <div class="fld"><label>Инвойс / основание</label><input id="n_inv" placeholder="№ или «без инвойса»"></div>
   </div>
-  <div style="display:flex;flex-direction:column;gap:18px">
-    <div class="panel"><div class="panel-head"><h3>Параметры груза</h3></div><div style="padding:4px 19px 8px">
-      <div class="field"><span class="k">Направление</span><span class="vv">${a.dir==='imp'?'Импорт':'Экспорт'}</span></div>
-      <div class="field"><span class="k">Ценность</span><span class="vv">${a.metal}</span></div>
-      <div class="field"><span class="k">Мест / вес</span><span class="vv">${a.places} · ${a.weight}</span></div>
-      <div class="field"><span class="k">Авианакладная</span><span class="vv">${a.awb}</span></div>
-      <div class="field"><span class="k">Инвойс</span><span class="vv">${a.invoice}</span></div>
-      <div class="field"><span class="k">Поставка</span><span class="vv">${a.courier?'Курьерская':'СВХ ММА (аэропорт)'}</span></div>
-      <div class="field"><span class="k">Краткий № (МВХ)</span><span class="vv">${a.shortNo}</span></div></div></div>
-    <div class="panel"><div class="panel-head"><h3>История</h3></div><div style="padding:17px 19px"><div class="tl">
-      ${a.tl.map(e=>`<div class="tl-item"><span class="tdot" ${e.cur?'style="border-color:var(--green)"':''}></span><div class="tt">${e.t}</div><div class="tm">${e.m}</div></div>`).join('')}</div></div></div>
-  </div></div>`;
+  <div class="fld"><label>Предъявитель изделий</label><input id="n_pred" placeholder="клиент / брокер / логист + доверенность"></div>
+  <div class="note b"><span class="i">i</span><div>Номера квитанции, протокола, акта и заключения присваиваются автоматически — по отдельному счётчику на каждый тип документа.</div></div>
+  <button class="btn g" onclick="createApp()">Создать заявку и выписать квитанцию</button>
+ </div></div>`}
+
+/* ===================== КАРТОЧКА ===================== */
+function card(){const a=A();if(!a)return '<p>Заявка не найдена</p>';const T=TYPES[a.type];
+ const tabs=[['obsh',L('Общее')],['samp',L('Образцы')],['exp',L('Экспертиза')],['doc',L('Документы')],['calc',L('Расчёт')],['hist',L('Процесс')]];
+ return `<button class="btn sm no-print" style="margin-bottom:12px" onclick="go('dash')">← ${L('К реестру')}</button>
+ <div class="ph"><div><h1>${a.id}</h1><p><span class="tag ${T.cls}">${L(T.n)}</span> ${a.client}${a.izg&&a.izg!=='—'?' · '+a.izg:''}</p></div>
+ <div class="sp"></div><span class="st ${STT[a.stage][0]}" style="font-size:13px;padding:7px 14px"><span class="d"></span>${L(STT[a.stage][1])}</span></div>
+ ${trk(a)}${ROLE==='lab'?actbox(a):''}
+ <div class="tabs no-print">${tabs.map(t=>`<button class="tab ${TAB===t[0]?'on':''}" onclick="setTab('${t[0]}')">${t[1]}</button>`).join('')}</div>
+ ${({obsh:tObsh,samp:tSamp,exp:tExp,doc:tDoc,calc:tCalc,hist:tHist})[TAB](a)}`}
+function trk(a){const cur=si(a.stage);
+ return `<div class="trk"><div class="trkr">${STAGES.map((s,i)=>{const cl=i<cur?'dn':i===cur?'ac':'';
+ return `<div class="stp ${cl}"><div class="bar"></div>${s.gov?'<span class="gv">ЭТАП 2</span>':''}
+ <div class="nd">${i<cur?'✓':i+1}</div><div class="nm">${L(s.n)}</div><div class="sm">${s.s}</div></div>`}).join('')}</div></div>`}
+
+function actbox(a){const i=si(a.stage);
+ if(a.stage==='vydacha')return `<div class="actbox"><div class="h">✓ Заявка закрыта</div><div class="d">Документы выданы, оплата принята. Комплект доступен клиенту в кабинете.</div></div>`;
+ const nx=STAGES[i+1],hint={
+  zayav:'Проверьте документы заявителя и примите заявление.',
+  kvit:'Квитанция выписана. Примите изделия и сверьте количество с документами.',
+  priem:'Изделия приняты. Добавьте образцы на вкладке «Образцы», затем начните опробование.',
+  oprob:'Опробование методом РФС. После — зафиксируйте клеймение.',
+  kleim:'Клеймение выполнено. Внесите замеры на вкладке «Экспертиза».',
+  prilozh:'Внесите два измерения по каждому образцу — среднее рассчитается автоматически.',
+  doc:'Комплект документов сформирован. Гос-этапы выполняются вручную (этап 2).',
+  gov:'Отметьте номера, полученные в гос-системах, и выдайте изделия клиенту.'}[a.stage];
+ let block=null;
+ if(a.stage==='priem'&&!a.samples.length)block='Сначала добавьте хотя бы один образец';
+ if(a.stage==='prilozh'&&!measured(a))block='Внесите оба измерения по всем образцам';
+ return `<div class="actbox"><div class="h">▸ Следующий шаг · ${nx.n}</div><div class="d">${hint}</div>
+ <div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center">
+  <button class="btn g sm" onclick="adv()" ${block?'disabled':''}>${nx.act}</button>
+  ${block?`<span class="sub">${block}</span>`:''}
+  ${a.stage==='gov'?govInputs(a):''}
+ </div></div>`}
+function govInputs(a){const T=TYPES[a.type];if(!T.gov.length)return '<span class="sub">гос-этапы для этого типа не требуются</span>';
+ return T.gov.map(g=>`<input placeholder="${GOVN[g]} — номер" value="${a.gov[g]||''}" onchange="setGov('${g}',this.value)" style="border:1px solid var(--line);border-radius:8px;padding:6px 9px;width:190px;background:#fff">`).join('')}
+function setGov(g,v){const a=A();a.gov[g]=v;save()}
+function adv(){const a=A(),i=si(a.stage);if(i>=STAGES.length-1)return;
+ const nx=STAGES[i+1];
+ if(nx.k==='doc'){a.generated=true}
+ a.stage=nx.k;const nowS=new Date().toLocaleString('ru-RU');
+ if(!a.sd)a.sd={};a.sd[nx.k]=nowS;
+ a.hist.push([nx.act+' — выполнено',nowS]);save();
+ if(nx.k==='doc'){TAB='doc';DOC=TYPES[a.type].docs[0];toast('Комплект документов сформирован')}
+ else toast(nx.n+' — этап пройден');
+ render();window.scrollTo(0,0)}
+
+/* ===================== ВКЛАДКА: ОБЩЕЕ ===================== */
+function editF(f,v){const a=A();a[f]=v;save()}
+function tObsh(a){const T=TYPES[a.type];
+ return `<div class="grid2">
+ <div class="panel"><div class="pnh"><h3>Заявление и приём</h3></div><div style="padding:2px 17px 8px">
+  <div class="fieldr"><span class="k">Тип заявки</span><span class="v">${T.n}</span></div>
+  <div class="fieldr"><span class="k">Заявитель</span><span class="v">${a.client}</span></div>
+  <div class="fieldr"><span class="k">БИН / ИИН</span><span class="v">${a.bin}</span></div>
+  <div class="fieldr"><span class="k">Изготовитель</span><span class="v">${a.izg}</span></div>
+  <div class="fieldr"><span class="k">Инвойс</span><span class="v">${a.invoice}</span></div>
+  <div class="fieldr"><span class="k">Предъявитель</span><span class="v" style="max-width:60%;font-size:12px">${a.predyav}</span></div>
+  <div class="fieldr"><span class="k">Заявление от</span><span class="v">${a.zayavl}</span></div>
+  <div class="fieldr"><span class="k">Квитанция</span><span class="v">№${a.kvitNo} от ${a.kvitDate}</span></div>
+  <div class="fieldr"><span class="k">Метод</span><span class="v">${METOD}</span></div>
+  <div class="fieldr"><span class="k">НД</span><span class="v" style="max-width:58%;font-size:11.5px">${ND}</span></div>
+ </div></div>
+ <div style="display:flex;flex-direction:column;gap:16px">
+  <div class="panel"><div class="pnh"><h3>Номера документов</h3></div><div style="padding:2px 17px 8px">
+   ${a.nums.zakl?`<div class="fieldr"><span class="k">Экспертное заключение</span><span class="v">№${a.nums.zakl}</span></div>`:''}
+   <div class="fieldr"><span class="k">Протокол испытаний</span><span class="v">№${a.nums.protokol}</span></div>
+   <div class="fieldr"><span class="k">Акт экспертизы</span><span class="v">№${a.nums.akt}</span></div>
+   <div class="fieldr"><span class="k">Квитанция</span><span class="v">№${a.kvitNo}</span></div></div></div>
+  <div class="panel"><div class="pnh"><h3>Комиссия</h3></div><div style="padding:2px 17px 8px">
+   ${DB.komissiya.map(m=>`<div class="fieldr"><span class="k">${m.dol}</span><span class="v">${m.fio}</span></div>`).join('')}
+   <div class="fieldr"><span class="k">Кворум</span><span class="v"><span class="pill">${DB.komissiya.length} из 3 ✓</span></span></div></div></div>
+  <div class="panel"><div class="pnh"><h3>Гос-этапы</h3></div><div style="padding:2px 17px 10px">
+   ${T.gov.length?T.gov.map(g=>`<div class="fieldr"><span class="k">${GOVN[g]}</span><span class="v">${a.gov[g]?a.gov[g]:'<span class="pill a">этап 2</span>'}</span></div>`).join(''):'<div class="sub" style="padding:8px 0">Не требуются для данного типа</div>'}</div></div>
+ </div></div>
+ <div class="panel" style="margin-top:16px"><div class="pnh"><h3>Приложенные документы</h3></div>
+  <div style="padding:12px 17px">${a.files.length?a.files.map(f=>`<div style="display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line2)"><span style="width:28px;height:34px;border-radius:5px;background:var(--green-soft);border:1px solid var(--green-line);display:grid;place-items:center;font-size:8.5px;font-weight:800;color:var(--green-d)">PDF</span>${f}</div>`).join(''):'<div class="sub">Файлы не приложены</div>'}
+  <button class="btn sm" style="margin-top:10px" onclick="addFile()">＋ Приложить файл</button></div></div>`}
+function addFile(){const n=prompt('Имя файла:','Документ.pdf');if(n){A().files.push(n);save();render();toast('Файл приложен')}}
+
+/* ===================== ВКЛАДКА: ОБРАЗЦЫ ===================== */
+function sUpd(i,f,v){const a=A(),s=a.samples[i];
+ s[f]=['qty','mass','metalMass','proba','cnt','kar','m1','m2'].includes(f)?(parseFloat(String(v).replace(',','.'))||0):v;
+ save();if(f==='met'){s.proba=METALS[s.met][0];render()}}
+function sAdd(){A().samples.push({art:'',ind:'',nm:'Новое изделие',qty:1,mass:0,metalMass:0,met:'Золото',proba:750,m1:0,m2:0,vst:'',cnt:0,kar:0,country:''});save();render()}
+function sDel(i){const a=A();if(confirm('Удалить образец?')){a.samples.splice(i,1);save();render()}}
+function tSamp(a){
+ return `<div class="note b"><span class="i">i</span><div>Образцы вводятся один раз. Эти данные используются во всех документах комплекта — приложении, протоколе, заключении, акте и квитанции.</div></div>
+ <div class="panel"><div class="pnh"><h3>Образцы · ${a.samples.length}</h3><div class="sp"></div>
+  <button class="btn g sm" onclick="sAdd()">＋ Добавить образец</button></div>
+ <div style="overflow-x:auto"><table class="xt"><thead><tr>
+  <th style="width:34px">№</th><th style="width:110px">Артикул</th><th style="width:110px">Инд. номер</th><th style="min-width:190px">Наименование</th>
+  <th style="width:60px">Кол.</th><th style="width:88px">Масса, г</th><th style="width:92px">Металл, г</th>
+  <th style="width:100px">Металл</th><th style="width:82px">Проба</th><th style="width:110px">Вставка</th>
+  <th style="width:62px">шт</th><th style="width:74px">карат</th><th style="width:100px">Происх.</th><th style="width:34px"></th></tr></thead><tbody>
+ ${a.samples.map((s,i)=>`<tr>
+  <td><b>${i+1}</b></td>
+  <td><input value="${s.art}" onchange="sUpd(${i},'art',this.value)"></td>
+  <td><input value="${s.ind}" onchange="sUpd(${i},'ind',this.value)"></td>
+  <td><input value="${s.nm}" onchange="sUpd(${i},'nm',this.value)"></td>
+  <td><input class="num" value="${s.qty}" onchange="sUpd(${i},'qty',this.value)"></td>
+  <td><input class="num" value="${s.mass}" onchange="sUpd(${i},'mass',this.value)"></td>
+  <td><input class="num" value="${s.metalMass}" onchange="sUpd(${i},'metalMass',this.value)"></td>
+  <td><select onchange="sUpd(${i},'met',this.value)">${Object.keys(METALS).map(m=>`<option ${s.met===m?'selected':''}>${m}</option>`).join('')}</select></td>
+  <td><select onchange="sUpd(${i},'proba',this.value)">${METALS[s.met].map(p=>`<option ${+s.proba===p?'selected':''}>${p}</option>`).join('')}</select></td>
+  <td><input value="${s.vst}" onchange="sUpd(${i},'vst',this.value)"></td>
+  <td><input class="num" value="${s.cnt}" onchange="sUpd(${i},'cnt',this.value)"></td>
+  <td><input class="num" value="${s.kar}" onchange="sUpd(${i},'kar',this.value)"></td>
+  <td><input value="${s.country}" onchange="sUpd(${i},'country',this.value)"></td>
+  <td><button class="xdel" onclick="sDel(${i})">×</button></td></tr>`).join('')||`<tr><td colspan="14" style="padding:26px;text-align:center;color:var(--muted)">Образцы не добавлены</td></tr>`}
+ </tbody></table></div></div>`}
+
+/* ===================== ВКЛАДКА: ЭКСПЕРТИЗА ===================== */
+function tExp(a){
+ if(!a.samples.length)return `<div class="panel"><div style="padding:34px;text-align:center;color:var(--muted)">Сначала добавьте образцы на вкладке «Образцы».<br><br><button class="btn g" onclick="setTab('samp')">К образцам</button></div></div>`;
+ const G=a.samples.filter(s=>s.met==='Золото'),P=a.samples.filter(s=>s.met==='Платина'),S=a.samples.filter(s=>s.met==='Серебро');
+ const sum=arr=>({n:arr.length,m:arr.reduce((x,s)=>x+(+s.mass||0),0).toFixed(2),mm:arr.reduce((x,s)=>x+(+s.metalMass||0),0).toFixed(3),ch:arr.reduce((x,s)=>x+chim(s),0).toFixed(3)});
+ const grp=[['Золото',sum(G)],['Платина',sum(P)],['Серебро',sum(S)]].filter(x=>x[1].n);
+ return `<div class="note g"><span class="i">✓</span><div><b>Введите два измерения</b> — среднее, вывод о соответствии пробе и химически чистая масса рассчитываются автоматически и сразу попадают во все документы.</div></div>
+ <div class="panel" style="margin-bottom:16px"><div class="pnh"><h3>Результаты опробования · ${METOD}</h3><div class="sp"></div>
+  <button class="btn sm" onclick="fillDemo()">Заполнить примерными значениями</button></div>
+ <div style="overflow-x:auto"><table class="xt"><thead><tr>
+  <th style="width:34px">№</th><th style="min-width:180px">Образец</th><th style="width:96px">Проба</th><th style="width:96px">Нормируемое</th>
+  <th style="width:92px">Измерение 1</th><th style="width:92px">Измерение 2</th><th style="width:82px">Среднее</th>
+  <th style="width:120px">Вывод</th><th style="width:106px">Хим. чистая, г</th></tr></thead><tbody>
+ ${a.samples.map((s,i)=>{const r=inRange(s);
+ return `<tr><td><b>${i+1}</b></td>
+  <td>${s.nm}<div class="sub">${s.art||'—'} · ${(+s.mass).toFixed(2)} г</div></td>
+  <td>${s.met} ${s.proba}</td><td class="sub">${normOf(+s.proba)}</td>
+  <td><input class="num" value="${s.m1||''}" placeholder="0.00" onchange="sUpd(${i},'m1',this.value);render()"></td>
+  <td><input class="num" value="${s.m2||''}" placeholder="0.00" onchange="sUpd(${i},'m2',this.value);render()"></td>
+  <td class="avg">${(s.m1||s.m2)?avg(s):'—'}</td>
+  <td>${r===null?'<span class="sub">нет замеров</span>':r?'<span class="ok">✓ соответствует</span>':'<span class="bad">✕ отклонение</span>'}</td>
+  <td><b>${chim(s).toFixed(3)}</b></td></tr>`}).join('')}
+ </tbody></table></div></div>
+ <div class="grid2">
+  <div class="panel"><div class="pnh"><h3>Итоги по металлам</h3></div>
+   <table class="t"><thead><tr><th>Металл</th><th class="rt">Изд.</th><th class="rt">Масса, г</th><th class="rt">Металл, г</th><th class="rt">Хим. чистая, г</th></tr></thead><tbody>
+   ${grp.map(([m,v])=>`<tr><td><b>${m}</b></td><td class="rt">${v.n}</td><td class="rt">${v.m}</td><td class="rt">${v.mm}</td><td class="rt"><b>${v.ch}</b></td></tr>`).join('')}
+   </tbody></table>
+   <div style="padding:11px 15px;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line2)">Химически чистая масса = масса металла × проба / 1000</div></div>
+  <div class="panel"><div class="pnh"><h3>Клеймение</h3><div class="sp"></div><button class="btn sm" onclick="kAdd()">＋</button></div>
+   <table class="t"><thead><tr><th>Металл</th><th class="rt">Изд.</th><th class="rt">Опроб.</th><th class="rt">Проба</th><th class="rt">Оттиски</th><th></th></tr></thead><tbody>
+   ${(a.kleim||[]).map((k,i)=>`<tr><td>${k.met}</td><td class="rt">${k.opr}</td><td class="rt">${k.cnt}</td><td class="rt">${k.proba}</td><td class="rt">${k.ott}</td>
+    <td><button class="xdel" onclick="kDel(${i})">×</button></td></tr>`).join('')||`<tr><td colspan="6" style="padding:18px;text-align:center;color:var(--muted)">Не заполнено</td></tr>`}
+   </tbody></table></div>
+ </div>
+ ${measured(a)?`<div style="margin-top:16px"><button class="btn g" onclick="genDocs()">Сформировать комплект документов</button>
+  <span class="sub" style="margin-left:10px">будет создано: ${TYPES[a.type].docs.length}</span></div>`:
+  `<div class="note a" style="margin-top:16px"><span class="i">!</span><div>Для формирования документов внесите оба измерения по всем образцам.</div></div>`}`}
+function fillDemo(){const a=A();a.samples.forEach(s=>{const b=+s.proba/10;
+ s.m1=+(b+Math.random()*0.35).toFixed(2);s.m2=+(b+Math.random()*0.35).toFixed(2)});save();render();toast('Значения заполнены')}
+function kAdd(){const a=A();const met=prompt('Металл (Золото / Платина / Серебро):','Золото');if(!met)return;
+ const g=a.samples.filter(s=>s.met===met);
+ a.kleim.push({met,opr:g.length||1,cnt:(g.length||1)*2,proba:g[0]?g[0].proba:750,sht:g.length||1,ott:g.length||1});save();render()}
+function kDel(i){A().kleim.splice(i,1);save();render()}
+function genDocs(){const a=A();a.generated=true;if(si(a.stage)<si('doc')){a.stage='doc';const n=new Date().toLocaleString('ru-RU');if(!a.sd)a.sd={};a.sd.doc=n;a.hist.push(['Документы сформированы',n])}
+ save();TAB='doc';DOC=TYPES[a.type].docs[0];render();window.scrollTo(0,0);toast('Комплект сформирован')}
+
+/* ===================== ВКЛАДКА: ДОКУМЕНТЫ ===================== */
+const DOCN={prilozh:['Приложение к протоколу','замеры РФС'],protokol:['Протокол испытаний','форма ИЛ'],
+ zakl:['Экспертное заключение','Приложение 3 Правил'],akt:['Акт экспертизы','форма ИЛ'],kvit:['Квитанция','приём и расчёт']};
+function setDoc(d){DOC=d;render()}
+function tDoc(a){
+ if(!a.generated)return `<div class="panel"><div style="padding:34px;text-align:center;color:var(--muted)">Комплект ещё не сформирован.<br><br><button class="btn g" onclick="setTab('exp')">К экспертизе</button></div></div>`;
+ const list=TYPES[a.type].docs;if(!list.includes(DOC))DOC=list[0];
+ return `<div class="note g no-print"><span class="i">✓</span><div>Все документы собраны из <b>одной записи</b>. Измените замер на вкладке «Экспертиза» — комплект обновится автоматически, расхождения между документами невозможны.</div></div>
+ <div class="docgrid"><div class="no-print">
+  ${list.map(d=>{const no=({zakl:a.nums.zakl,protokol:a.nums.protokol,akt:a.nums.akt,kvit:a.kvitNo,prilozh:a.nums.protokol})[d];
+   return `<button class="doci ${DOC===d?'on':''}" onclick="setDoc('${d}')"><span class="ix">PDF</span>
+   <span><span class="nm">${DOCN[d][0]}</span><br><span class="no">№${no} · ${DOCN[d][1]}</span></span></button>`}).join('')}
+  <button class="btn sm" style="margin-top:6px;width:100%" onclick="window.print()">Печать / сохранить PDF</button></div>
+  <div>${paper(a,DOC)}</div></div>`}
+function dochead(){return `<div class="dh"><div><b>${LAB.kz}</b><br>${LAB.adr}<br>Аккредитация ${LAB.att}</div>
+ <div style="text-align:right"><b>${LAB.nm}</b><br>${LAB.adr}<br>БИН ${LAB.bin}</div></div>`}
+function sigs(){return `<div class="sigs">${DB.komissiya.map(m=>`<div><div class="sigline"></div>${m.dol}<br><b>${m.fio}</b></div>`).join('')}</div>`}
+function paper(a,d){
+ const G=a.samples.filter(s=>s.met==='Золото'),P=a.samples.filter(s=>s.met==='Платина'),S=a.samples.filter(s=>s.met==='Серебро');
+ const tot=arr=>({m:arr.reduce((x,s)=>x+(+s.mass||0),0).toFixed(2),ch:arr.reduce((x,s)=>x+chim(s),0).toFixed(2)});
+ const grp=[['Золото',G],['Платина',P],['Серебро',S]].filter(x=>x[1].length);
+ const all=a.samples.reduce((x,s)=>x+(+s.mass||0),0).toFixed(2);
+
+ if(d==='prilozh')return `<div class="paper">${dochead()}
+  <div class="dt">ПРИЛОЖЕНИЕ к протоколу испытаний №${a.nums.protokol}</div><div class="dd">от ${a.kvitDate} · рабочая таблица замеров</div>
+  <table><thead><tr><th>№</th><th>Артикул</th><th>Инд. номер</th><th>Наименование</th><th>Кол.</th><th>Масса, г</th><th>Металл, г</th><th>Изм. 1</th><th>Изм. 2</th><th>Среднее</th><th>Проба</th></tr></thead><tbody>
+  ${a.samples.map((s,i)=>`<tr><td>${i+1}</td><td>${s.art||'—'}</td><td>${s.ind||'—'}</td><td>${s.nm}</td><td>${s.qty}</td>
+   <td>${(+s.mass).toFixed(2)}</td><td>${(+s.metalMass).toFixed(3)}</td><td>${s.m1}</td><td>${s.m2}</td><td><b>${avg(s)}</b></td><td>${s.proba}</td></tr>`).join('')}
+  </tbody></table><div class="stampbox">Источник: карточка экспертизы заявки ${a.id}. Замеры вводились один раз.</div></div>`;
+
+ if(d==='protokol')return `<div class="paper">${dochead()}
+  <div class="dt">ПРОТОКОЛ ИСПЫТАНИЙ №${a.nums.protokol}</div><div class="dd">от ${a.kvitDate}</div>
+  <div class="rl"><b>Основание</b><span>Заявление клиента от ${a.zayavl}</span></div>
+  <div class="rl"><b>Вид испытаний</b><span>Определение массовой доли драгоценного металла в сплаве, определение массы</span></div>
+  <div class="rl"><b>Наименование продукции</b><span>Ювелирные изделия</span></div>
+  <div class="rl"><b>Заказчик</b><span>${a.client}, ${a.bin}</span></div>
+  <div class="rl"><b>Кол-во образцов</b><span>${a.samples.length}</span></div>
+  <div class="rl"><b>Условия</b><span>t ${a.cond.temp} °C · влажность ${a.cond.vlaga}% · ${a.cond.davl} кПа · ${a.cond.napr} В / ${a.cond.chast} Гц</span></div>
+  <div class="rl"><b>НД на методы</b><span>${ND}</span></div>
+  <div style="text-align:center;font-weight:700;margin:11px 0 5px">РЕЗУЛЬТАТЫ ИСПЫТАНИЙ</div>
+  <table><thead><tr><th>№</th><th>Наименование</th><th>Кол.</th><th>Масса, г</th><th>Металл</th><th>Массовая доля, %</th><th>Проба</th><th>Вставки</th></tr></thead><tbody>
+  ${a.samples.map((s,i)=>`<tr><td>${i+1}</td><td>${s.nm}</td><td>${s.qty}</td><td>${(+s.mass).toFixed(2)}</td><td>${s.met}</td>
+   <td>нормируемое ${normOf(+s.proba)}<br><b>фактическое ${avg(s)}</b></td><td>${s.proba}</td>
+   <td>${+s.cnt?`${s.vst}, ${s.cnt} шт, ${s.kar} кар`:'—'}</td></tr>`).join('')}
+  </tbody></table><div style="margin-top:7px">Испытания проведены методом: <b>${METOD}</b></div>${sigs()}</div>`;
+
+ if(d==='zakl')return `<div class="paper"><div style="text-align:right;font-size:9.5px;color:#666">(Приложение 3 Правил)</div>
+  <div class="dt">ЭКСПЕРТНОЕ ЗАКЛЮЧЕНИЕ №${a.nums.zakl}</div><div class="dd">от ${a.kvitDate}</div>
+  <div style="text-align:center;font-size:10.5px;margin-bottom:9px"><b>${LAB.nm}</b></div>
+  <div class="rl"><b>Заявитель</b><span>${a.client}</span></div>
+  <div class="rl"><b>БИН / ИИН</b><span>${a.bin}</span></div>
+  <div class="rl"><b>Изготовитель</b><span>${a.izg}</span></div>
+  <div class="rl"><b>Заявка</b><span>№${a.kvitNo} от ${a.zayavl}</span></div>
+  <div class="rl"><b>Члены комиссии</b><span>${DB.komissiya.map(m=>m.fio).join(', ')}</span></div>
+  <div class="rl"><b>Документы экспертизы</b><span>${ND}</span></div>
+  <div style="font-weight:700;margin:9px 0 4px">Экспертизой установлено:</div>
+  <table><thead><tr><th>№</th><th>Наименование</th><th>Кол.</th><th>Масса, г</th><th>Металл (сплав)</th><th>Соотв. пробы</th><th>Вставки</th><th>Происхождение</th></tr></thead><tbody>
+  ${a.samples.map((s,i)=>`<tr><td>${i+1}</td><td>${s.nm}</td><td>${s.qty}</td><td>${(+s.mass).toFixed(2)}</td>
+   <td>${s.met} ${s.proba}</td><td>${inRange(s)?s.proba:'отклонение'}</td>
+   <td>${+s.cnt?`${s.cnt} шт, ${s.kar} кар, ${s.vst}`:'—'}</td><td>${s.country||'—'}</td></tr>`).join('')}
+  ${grp.map(([m,arr])=>`<tr style="background:#F2F5F3"><td colspan="3"><b>ИТОГО ${m}</b></td><td><b>${tot(arr).m}</b></td>
+   <td colspan="4">Расчётная химически чистая масса: <b>${tot(arr).ch} г</b></td></tr>`).join('')}
+  </tbody></table><div style="margin-top:7px">Экспертиза проведена методом: <b>${METOD}</b></div>${sigs()}</div>`;
+
+ if(d==='akt')return `<div class="paper">${dochead()}
+  <div class="dt">АКТ ЭКСПЕРТИЗЫ №${a.nums.akt}</div><div class="dd">от ${a.kvitDate}</div>
+  <div class="rl"><b>Заявитель</b><span>${a.client}</span></div>
+  <div class="rl"><b>Изготовитель</b><span>${a.izg}</span></div>
+  <div class="rl"><b>Инвойс</b><span>${a.invoice}</span></div>
+  <div style="margin:7px 0;font-size:10.5px">Экспертная комиссия ${LAB.nm} в составе ${DB.komissiya.length} человек на основании заявления от ${a.zayavl} провела экспертизу ${a.samples.length} изделий общей массой ${all} г в соответствии с квитанцией №${a.kvitNo} от ${a.kvitDate}.</div>
+  <div style="font-weight:700;margin:9px 0 4px">Экспертизой установлено:</div>
+  <table><thead><tr><th>№</th><th>Наименование</th><th>Кол.</th><th>Масса, г</th><th>Металл</th><th>Соотв. пробы</th><th>Примечание</th></tr></thead><tbody>
+  ${a.samples.map((s,i)=>`<tr><td>${i+1}</td><td>${s.nm}</td><td>${s.qty}</td><td>${(+s.mass).toFixed(2)}</td>
+   <td>${s.met} ${s.proba}</td><td>${inRange(s)?'соответствует':'отклонение'}</td>
+   <td>${s.vst&&!+s.cnt?s.vst+' — не является драгоценным камнем':'—'}</td></tr>`).join('')}
+  </tbody></table>
+  ${a.nums.zakl?`<div style="margin-top:7px">Количество изделий и заявленные пробы соответствуют указанному в экспертном заключении №${a.nums.zakl}.</div>`:''}
+  ${sigs()}</div>`;
+
+ const rows=calcRows(a),s1=rows.reduce((x,r)=>x+r.sum,0),s2=rows.reduce((x,r)=>x+r.nds,0);
+ return `<div class="paper"><div style="text-align:center;font-weight:700">${LAB.nm}</div>
+  <div class="dt">КВИТАНЦИЯ №${a.kvitNo}</div><div class="dd">от ${a.kvitDate} · принято для экспертизы, опробования и клеймения</div>
+  <div class="rl"><b>Поставщик</b><span>${a.client}, ${a.bin}</span></div>
+  <div class="rl"><b>Через</b><span>${a.predyav}</span></div>
+  <div class="rl"><b>Инвойс</b><span>${a.invoice}</span></div>
+  <table><thead><tr><th>№</th><th>Наименование</th><th>Кол.</th><th>Цена, ₸</th><th>Без НДС</th><th>С НДС</th></tr></thead><tbody>
+  ${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r.n}</td><td>${r.qty}</td><td>${r.price.toLocaleString('ru-RU')}</td>
+   <td>${r.sum.toLocaleString('ru-RU')}</td><td>${r.nds.toLocaleString('ru-RU')}</td></tr>`).join('')}
+  <tr style="background:#F2F5F3"><td colspan="4"><b>ИТОГО</b></td><td><b>${s1.toLocaleString('ru-RU')}</b></td><td><b>${s2.toLocaleString('ru-RU')}</b></td></tr>
+  </tbody></table>
+  <div style="font-weight:700;margin:11px 0 4px">Оборотная сторона · опробование и клеймение</div>
+  <table><thead><tr><th>Металл</th><th>Опробовано изд.</th><th>Опробований</th><th>Проба</th><th>Заклеймено</th><th>Оттисков</th></tr></thead><tbody>
+  ${(a.kleim||[]).map(k=>`<tr><td>${k.met}</td><td>${k.opr}</td><td>${k.cnt}</td><td>${k.proba}</td><td>${k.sht}</td><td>${k.ott}</td></tr>`).join('')||'<tr><td colspan="6">—</td></tr>'}
+  </tbody></table>
+  <div class="sigs"><div><div class="sigline"></div>Изделия сдал</div><div><div class="sigline"></div>Принял</div>
+   <div><div class="sigline"></div>Выдал</div><div><div class="sigline"></div>Получил (по доверенности)</div></div></div>`}
+
+/* ===================== РАСЧЁТ ===================== */
+function calcRows(a){const T=TYPES[a.type];
+ return DB.tarif.filter(t=>t.mode==='always'||(t.mode==='gov'&&T.gov.includes('keden'))||(t.mode==='doc'&&T.docs.includes(t.doc)))
+  .map(t=>{const qty=t.qty||1,sum=t.price*qty;return{n:t.n,qty,price:t.price,sum,nds:Math.round(sum*(1+NDS))}})}
+function tCalc(a){const r=calcRows(a),s1=r.reduce((x,v)=>x+v.sum,0),s2=r.reduce((x,v)=>x+v.nds,0);
+ return `<div class="note b"><span class="i">i</span><div>Состав услуг зависит от <b>типа заявки</b>: для физических лиц не формируются экспертное заключение и акт госконтроля — эти строки в расчёт не попадают.</div></div>
+ <div class="panel"><div class="pnh"><h3>Расчёт · тип «${TYPES[a.type].n}»</h3><div class="sp"></div>
+  <button class="btn sm" onclick="go('tarif')">Изменить тарифы</button></div>
+ <table class="calc"><thead><tr><th>Услуга</th><th class="rt">Кол.</th><th class="rt">Цена, ₸</th><th class="rt">Без НДС</th><th class="rt">С НДС (16%)</th></tr></thead><tbody>
+ ${r.map(v=>`<tr><td>${v.n}</td><td class="rt">${v.qty}</td><td class="rt">${v.price.toLocaleString('ru-RU')}</td>
+  <td class="rt">${v.sum.toLocaleString('ru-RU')}</td><td class="rt">${v.nds.toLocaleString('ru-RU')}</td></tr>`).join('')}
+ <tr class="tot"><td>ИТОГО</td><td></td><td></td><td class="rt">${s1.toLocaleString('ru-RU')}</td><td class="rt">${s2.toLocaleString('ru-RU')}</td></tr>
+ </tbody></table></div>`}
+
+
+/* ===================== ГЛАВНАЯ · БАННЕРЫ ===================== */
+let SLIDE=0,SLTIMER=null;
+function artDiamond(){return `<svg viewBox="0 0 300 260" fill="none">
+ <defs>
+  <linearGradient id="dTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EAF6FF"/><stop offset=".5" stop-color="#9FD4F5"/><stop offset="1" stop-color="#5FA8DC"/></linearGradient>
+  <linearGradient id="dL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BFE4FA"/><stop offset="1" stop-color="#3D7FB8"/></linearGradient>
+  <linearGradient id="dR" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9F7FF"/><stop offset="1" stop-color="#5197CC"/></linearGradient>
+  <linearGradient id="dB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FBEE6"/><stop offset="1" stop-color="#1E5D91"/></linearGradient>
+ </defs>
+ <g class="flt">
+  <path d="M78 96 L150 40 L222 96 L150 232 Z" fill="url(#dB)"/>
+  <path d="M78 96 L150 40 L150 232 Z" fill="url(#dL)" opacity=".92"/>
+  <path d="M222 96 L150 40 L150 232 Z" fill="url(#dR)" opacity=".8"/>
+  <path d="M78 96 L108 62 L192 62 L222 96 L150 118 Z" fill="url(#dTop)"/>
+  <path d="M108 62 L150 40 L192 62 Z" fill="#F4FBFF" opacity=".95"/>
+  <g stroke="#fff" stroke-width="1.1" opacity=".55">
+   <path d="M78 96 H222 M108 62 L150 118 M192 62 L150 118 M78 96 L150 118 M222 96 L150 118 M150 40 V118"/>
+   <path d="M108 62 L118 96 M192 62 L182 96 M118 96 L150 232 M182 96 L150 232"/>
+  </g>
+  <path d="M96 78 L128 52 L150 46 L134 74 Z" fill="#fff" opacity=".45" class="shine"/>
+ </g>
+ <g fill="#fff">
+  <path class="spk" style="animation-delay:0s" d="M252 60 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4z"/>
+  <path class="spk" style="animation-delay:.8s" d="M44 132 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z"/>
+  <path class="spk" style="animation-delay:1.5s" d="M236 176 l2.5 7.5 7.5 2.5 -7.5 2.5 -2.5 7.5 -2.5 -7.5 -7.5 -2.5 7.5 -2.5z"/>
+  <circle class="spk" style="animation-delay:.4s" cx="62" cy="52" r="3"/>
+  <circle class="spk" style="animation-delay:1.9s" cx="268" cy="126" r="2.5"/>
+ </g></svg>`}
+function artGems(){return `<svg viewBox="0 0 300 260" fill="none">
+ <defs>
+  <linearGradient id="gEm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7DE8B0"/><stop offset="1" stop-color="#0B7A52"/></linearGradient>
+  <linearGradient id="gRu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9BA8"/><stop offset="1" stop-color="#A81638"/></linearGradient>
+  <linearGradient id="gSa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9FC4FF"/><stop offset="1" stop-color="#1B3E8F"/></linearGradient>
+ </defs>
+ <g class="flt">
+  <g transform="translate(150,52)"><path d="M-46 26 L-28 -18 L28 -18 L46 26 L0 66 Z" fill="url(#gEm)"/>
+   <path d="M-28 -18 L28 -18 L46 26 L-46 26 Z" fill="#fff" opacity=".16"/>
+   <g stroke="#fff" stroke-width="1" opacity=".5"><path d="M-46 26 H46 M-28 -18 L0 66 M28 -18 L0 66"/></g></g>
+  <g transform="translate(72,150)"><path d="M-38 20 L-22 -14 L22 -14 L38 20 L0 54 Z" fill="url(#gRu)"/>
+   <path d="M-22 -14 L22 -14 L38 20 L-38 20 Z" fill="#fff" opacity=".15"/>
+   <g stroke="#fff" stroke-width="1" opacity=".45"><path d="M-38 20 H38 M-22 -14 L0 54 M22 -14 L0 54"/></g></g>
+  <g transform="translate(228,150)"><path d="M-38 20 L-22 -14 L22 -14 L38 20 L0 54 Z" fill="url(#gSa)"/>
+   <path d="M-22 -14 L22 -14 L38 20 L-38 20 Z" fill="#fff" opacity=".15"/>
+   <g stroke="#fff" stroke-width="1" opacity=".45"><path d="M-38 20 H38 M-22 -14 L0 54 M22 -14 L0 54"/></g></g>
+ </g>
+ <g fill="#fff"><path class="spk" d="M258 58 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z"/>
+  <path class="spk" style="animation-delay:1.2s" d="M40 74 l2.5 7 7 2.5 -7 2.5 -2.5 7 -2.5 -7 -7 -2.5 7 -2.5z"/>
+  <circle class="spk" style="animation-delay:.6s" cx="150" cy="232" r="3"/></g></svg>`}
+function artGold(){return `<svg viewBox="0 0 300 260" fill="none">
+ <defs>
+  <linearGradient id="au" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9A8"/><stop offset=".45" stop-color="#E0B44E"/><stop offset="1" stop-color="#9A6F1C"/></linearGradient>
+  <linearGradient id="au2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF3CE"/><stop offset="1" stop-color="#C79A38"/></linearGradient>
+ </defs>
+ <g class="flt">
+  <g transform="translate(150,176)">
+   <path d="M-96 0 L-80 -34 L80 -34 L96 0 Z" fill="url(#au)"/><path d="M-80 -34 L80 -34 L96 0 L-96 0 Z" fill="#fff" opacity=".1"/>
+   <path d="M-96 0 L96 0 L96 14 L-96 14 Z" fill="#8A6018"/></g>
+  <g transform="translate(150,132)">
+   <path d="M-80 0 L-66 -30 L66 -30 L80 0 Z" fill="url(#au2)"/><path d="M-66 -30 L66 -30 L80 0 L-80 0 Z" fill="#fff" opacity=".14"/>
+   <path d="M-80 0 L80 0 L80 12 L-80 12 Z" fill="#A87C24"/></g>
+  <g transform="translate(150,90)">
+   <path d="M-62 0 L-50 -28 L50 -28 L62 0 Z" fill="url(#au)"/><path d="M-50 -28 L50 -28 L62 0 L-62 0 Z" fill="#fff" opacity=".16"/>
+   <path d="M-62 0 L62 0 L62 11 L-62 11 Z" fill="#8A6018"/>
+   <g opacity=".8"><circle cx="0" cy="-14" r="11" fill="none" stroke="#7A5410" stroke-width="1.6"/>
+    <text x="0" y="-10" font-size="9" font-weight="800" fill="#7A5410" text-anchor="middle" font-family="Manrope,sans-serif">750</text></g></g>
+  <path d="M92 66 L118 58 L124 74 L96 82 Z" fill="#fff" opacity=".35" class="shine"/>
+ </g>
+ <g fill="#FFF3CE"><path class="spk" d="M254 66 l3.5 10 10 3.5 -10 3.5 -3.5 10 -3.5 -10 -10 -3.5 10 -3.5z"/>
+  <path class="spk" style="animation-delay:1.4s" d="M42 96 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/></g></svg>`}
+function artDoc(){return `<svg viewBox="0 0 300 260" fill="none">
+ <defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#D8E6DE"/></linearGradient></defs>
+ <g class="flt">
+  <rect x="66" y="26" width="150" height="196" rx="10" fill="#0B2018" opacity=".28" transform="translate(14,12)"/>
+  <rect x="66" y="26" width="150" height="196" rx="10" fill="url(#pg)"/>
+  <rect x="84" y="46" width="80" height="7" rx="3.5" fill="#0A7A54"/>
+  <rect x="84" y="62" width="114" height="5" rx="2.5" fill="#B9C9C1"/>
+  <g fill="#D6E2DB">${[0,1,2,3,4].map(i=>`<rect x="84" y="${86+i*15}" width="${114-(i%2?26:0)}" height="5" rx="2.5"/>`).join('')}</g>
+  <rect x="84" y="164" width="60" height="5" rx="2.5" fill="#D6E2DB"/>
+  <g transform="translate(178,182)"><circle r="26" fill="#E3F6EC" stroke="#0E9F6E" stroke-width="2"/>
+   <circle r="19" fill="none" stroke="#0E9F6E" stroke-width="1" opacity=".55"/>
+   <path d="M-9 1 l6 7 12 -14" stroke="#0A7A54" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g transform="translate(96,196)"><path d="M0 0 L14 -26 L42 -26 L56 0 L28 22 Z" fill="#5FA8DC" opacity=".9"/>
+   <g stroke="#fff" stroke-width=".9" opacity=".55"><path d="M0 0 H56 M14 -26 L28 22 M42 -26 L28 22"/></g></g>
+ </g></svg>`}
+
+const SLIDES=[
+ {bg:'linear-gradient(125deg,#0B2018 0%,#0C2E22 46%,#0A7A54 130%)',glow:'rgba(98,217,154,.45)',
+  eyebrow:'Испытательная лаборатория',
+  h:'Сертифицированная точность',
+  p:'Единая система приёмки, экспертизы и оформления документов на драгоценные металлы и камни. Пять сценариев — от импорта до физических лиц.',
+  art:artDiamond,
+  stats:[['5','сценариев'],['9','этапов'],['5','документов']]},
+ {bg:'linear-gradient(125deg,#0A1330 0%,#14235C 48%,#2E5FBF 130%)',glow:'rgba(159,212,245,.5)',
+  eyebrow:'Диагностика драгоценных камней',
+  h:'Каждая грань под контролем',
+  p:'Количество, масса в каратах, цвет, чистота и форма огранки фиксируются в карточке образца и автоматически попадают в протокол и экспертное заключение.',
+  art:artGems,
+  stats:[['34','вставки в партии'],['13,509','карат'],['4','вида огранки']]},
+ {bg:'linear-gradient(125deg,#2A1B06 0%,#5A3D0E 46%,#C79A38 130%)',glow:'rgba(255,227,160,.45)',
+  eyebrow:'Опробование и клеймение',
+  h:'Проба подтверждается расчётом',
+  p:'Два измерения методом РФС, автоматическое среднее, проверка на соответствие нормируемому диапазону и расчёт химически чистой массы.',
+  art:artGold,
+  stats:[['750','проба Au'],['95,0–95,5','диапазон Pt'],['×2','измерения']]},
+ {bg:'linear-gradient(125deg,#0C1C16 0%,#143A2B 46%,#0E9F6E 130%)',glow:'rgba(98,217,154,.4)',
+  eyebrow:'Автоматизация документооборота',
+  h:'Один ввод — весь комплект',
+  p:'Приложение, протокол испытаний, экспертное заключение, акт экспертизы и квитанция формируются из одной записи. Расхождения между документами исключены.',
+  art:artDoc,
+  stats:[['5','документов'],['9','этапов'],['0','двойного ввода']]}
+];
+function slideHTML(sl,i){
+ return `<div class="slide ${i===SLIDE?'on':''}" style="background:${sl.bg}">
+  <div class="glow" style="width:340px;height:340px;background:${sl.glow};right:-60px;top:-90px"></div>
+  <div class="txt">
+   <div class="eyebrow">${sl.eyebrow}</div><h2>${sl.h}</h2><p>${sl.p}</p>
+   ${sl.stats?`<div class="bstat">${sl.stats.map(x=>`<div><div class="n">${x[0]}</div><div class="c">${x[1]}</div></div>`).join('')}</div>`:''}
+   ${sl.btns||''}
+  </div>
+  <div class="art">${sl.art()}</div></div>`}
+function goSlide(i,manual){SLIDE=(i+SLIDES.length)%SLIDES.length;
+ document.querySelectorAll('.slide').forEach((e,j)=>e.classList.toggle('on',j===SLIDE));
+ document.querySelectorAll('.hdot').forEach((e,j)=>e.classList.toggle('on',j===SLIDE));
+ if(manual)startSlides()}
+function startSlides(){stopSlides();SLTIMER=setInterval(()=>goSlide(SLIDE+1),6000)}
+function stopSlides(){if(SLTIMER){clearInterval(SLTIMER);SLTIMER=null}}
+function renderLoginHero(){
+ const w=document.getElementById('loginSlides'),d=document.getElementById('loginDots');
+ if(!w)return;
+ w.innerHTML=SLIDES.map((sl,i)=>slideHTML(sl,i)).join('');
+ d.innerHTML=SLIDES.map((_,i)=>`<button class="hdot ${i===SLIDE?'on':''}" onclick="goSlide(${i},1)" aria-label="Баннер ${i+1}"></button>`).join('');
+ const hero=document.getElementById('loginHero');
+ if(hero){hero.onmouseenter=stopSlides;hero.onmouseleave=startSlides}
+ startSlides();
 }
-function adminActionBox(a){
-  const map={
-    submitted:{t:'Принять заявку',d:'Проверьте комплект документов и назначьте ответственного инспектора. После принятия клиент получит уведомление.',btn:'Принять заявку'},
-    accepted:{t:'Зарегистрировать приёмку на СВХ',d:'Сверьте количество мест с сопроводительными документами, проведите визуальный осмотр пломб. Заполните книгу и журналы таможенника.',btn:'Оформить приёмку'},
-    received:{t:'Разместить в НИП Кеден (МВХ)',d:'Авторизация ЭЦП → раздел МВХ → «Поместить товары на складе». Система присвоит краткий номер для клиента.',btn:'Отправить в Кеден',intg:1},
-    keden_mvh:{t:'Провести экспертизу',d:'Вскрытие ценностей, снятие пломб, сортировка по бренду. Внесите результаты оценки — пробу, вес, параметры камней.',btn:'Внести результаты'},
-    expertise:{t:'Сформировать документы',d:'На основании оценки формируются протокол испытаний и экспертное заключение (при недрагмете — акт экспертизы). Регистрация сертификата в системе техрегулирования.',btn:'Сформировать пакет',intg:1},
-    docs:{t:'Подать на государственный акт',d:'НИП Кеден → «Разрешительные документы» → «Создать заявку». Подписать ЭЦП и отправить на рассмотрение.',btn:'Подать заявку на госакт',intg:1},
-    permit:{t:'Согласовать декларацию ИМ 40',d:'Клиент оформляет декларацию на основании заключения, протокола и госакта. Согласуйте с таможенным представителем — статус должен стать «выпущено» (зелёный).',btn:'Согласовать декларацию',intg:1},
-    declar:{t:'Выдать груз',d:'В НИП Кеден поле «Выдать груз» → номер декларации ИМ 40 → подпись ЭЦП. Заполнить журнал выдачи и ежедневный отчёт в ДГД.',btn:'Подтвердить выдачу',intg:1},
-  };
-  const m=map[a.stage];
-  if(!m)return `<div class="action-box"><div class="ah">✓ Заявка завершена</div><div class="ad">Груз выдан, отчёт передан в ДГД. Полный пакет документов доступен клиенту в кабинете.</div></div>`;
-  return `<div class="action-box"><div class="ah">▸ Следующий шаг · ${m.t}</div><div class="ad">${m.d}</div>
-    <div class="arow"><button class="btn btn-green btn-sm" onclick="advance('${a.id}')">${m.btn}</button>${m.intg?'<span class="modepill rpa">через ЭЦП · NCALayer</span>':''}<button class="btn btn-sm">Запросить уточнение у клиента</button></div></div>`;
+
+/* ===================== ЭКРАН «ПРОЦЕСС» ===================== */
+function procV(){
+ const apps=DB.apps;
+ const byStage=STAGES.map(s=>({s,list:apps.filter(a=>a.stage===s.k)}));
+ const maxN=Math.max(1,...byStage.map(b=>b.list.length));
+ const active=apps.filter(a=>a.stage!=='vydacha');
+ const bott=byStage.filter(b=>b.s.k!=='vydacha').slice().sort((x,y)=>y.list.length-x.list.length)[0];
+
+ // распределение по типам
+ const byType=Object.entries(TYPES).map(([k,T])=>({T,n:apps.filter(a=>a.type===k).length})).filter(x=>x.n);
+
+ return `<div class="ph"><div><h1>${L('Процесс')}</h1><p>Где сейчас находится каждая заявка и через какие роли проходит маршрут</p></div></div>
+
+ <div class="kpis">
+  <div class="kpi"><div class="l"><span class="dot" style="background:var(--blue)"></span>В работе</div><div class="v">${active.length}</div><div class="d">не закрыты</div></div>
+  <div class="kpi"><div class="l"><span class="dot" style="background:var(--amber)"></span>Наибольшая очередь</div><div class="v">${bott?bott.list.length:0}</div><div class="d">${bott?bott.s.n:'—'}</div></div>
+  <div class="kpi"><div class="l"><span class="dot" style="background:var(--green)"></span>Ждут гос-этапов</div><div class="v">${apps.filter(a=>a.stage==='gov').length}</div><div class="d">этап 2</div></div>
+  <div class="kpi"><div class="l"><span class="dot" style="background:var(--green-d)"></span>Закрыто</div><div class="v">${apps.filter(a=>a.stage==='vydacha').length}</div><div class="d">выдано</div></div>
+ </div>
+
+ <div class="panel" style="margin-bottom:16px"><div class="pnh"><h3>Загрузка этапов</h3><div class="sp"></div>
+  <span class="sub">высота столбца — количество заявок на этапе</span></div>
+  <div style="padding:18px 18px 10px;overflow-x:auto"><div style="display:flex;gap:8px;min-width:820px;align-items:flex-end;height:150px">
+  ${byStage.map(b=>{const h=Math.round(b.list.length/maxN*108)+6,R=ROLES[b.s.role];
+   return `<div style="flex:1;text-align:center">
+    <div style="font-size:12px;font-weight:800;font-family:Manrope;color:${b.list.length?R.c:'var(--muted)'};margin-bottom:5px">${b.list.length}</div>
+    <div style="height:${h}px;background:${b.list.length?R.c:'var(--line)'};border-radius:7px 7px 3px 3px;opacity:${b.list.length?1:.5}"></div>
+   </div>`}).join('')}</div>
+  <div style="display:flex;gap:8px;min-width:820px;margin-top:8px">
+  ${byStage.map(b=>`<div style="flex:1;text-align:center;font-size:9.5px;color:var(--muted);line-height:1.25">${b.s.n}${b.s.gov?'<br><span style="color:var(--amber);font-weight:700">этап 2</span>':''}</div>`).join('')}
+  </div></div></div>
+
+ <div class="panel" style="margin-bottom:16px"><div class="pnh"><h3>Доска заявок по этапам</h3><div class="sp"></div>
+  <span class="sub">нажмите на карточку, чтобы открыть заявку</span></div>
+  <div style="padding:14px;overflow-x:auto"><div style="display:flex;gap:10px;min-width:1150px;align-items:flex-start">
+  ${byStage.map(b=>{const R=ROLES[b.s.role];
+   return `<div style="flex:1;min-width:118px">
+    <div style="display:flex;align-items:center;gap:5px;margin-bottom:8px">
+     <span class="dot" style="background:${R.c};width:7px;height:7px"></span>
+     <span style="font-size:10.5px;font-weight:700;line-height:1.2">${b.s.n}</span>
+     <span class="sub" style="margin-left:auto">${b.list.length}</span></div>
+    <div style="background:var(--soft);border:1px solid var(--line2);border-radius:10px;padding:7px;min-height:74px">
+    ${b.list.map(a=>`<div onclick="openApp('${a.id}')" style="cursor:pointer;background:#fff;border:1px solid var(--line);border-left:3px solid ${R.c};border-radius:8px;padding:8px;margin-bottom:6px">
+      <div style="font-weight:700;font-size:11.5px;font-family:Manrope">${a.id.replace('GL-2026-','')}</div>
+      <div class="sub" style="font-size:10px;line-height:1.3">${a.client}</div>
+      <span class="tag ${TYPES[a.type].cls}" style="font-size:9px;margin-top:4px">${TYPES[a.type].n}</span>
+    </div>`).join('')||'<div class="sub" style="text-align:center;padding:14px 0;font-size:10.5px">пусто</div>'}
+    </div></div>`}).join('')}
+  </div></div></div>
+
+ <div class="panel" style="margin-bottom:16px"><div class="pnh"><h3>Маршрут и зоны ответственности</h3></div>
+  <div style="padding:16px;overflow-x:auto">${swimlane()}</div></div>
+
+ <div class="grid2">
+  <div class="panel"><div class="pnh"><h3>Заявки по типам</h3></div>
+   <table class="t"><thead><tr><th>Тип</th><th class="rt">Заявок</th><th>Гос-этапы</th><th class="rt">Документов</th></tr></thead><tbody>
+   ${byType.map(x=>`<tr><td><span class="tag ${x.T.cls}">${x.T.n}</span></td><td class="rt"><b>${x.n}</b></td>
+    <td class="sub">${x.T.gov.length?x.T.gov.map(g=>GOVN[g]).join(', '):'не требуются'}</td>
+    <td class="rt">${x.T.docs.length}</td></tr>`).join('')}</tbody></table></div>
+  <div class="panel"><div class="pnh"><h3>Роли в процессе</h3></div>
+   <table class="t"><thead><tr><th>Роль</th><th>Этапы</th><th class="rt">Заявок сейчас</th></tr></thead><tbody>
+   ${Object.entries(ROLES).map(([k,R])=>{const st=STAGES.filter(s=>s.role===k);
+    const n=apps.filter(a=>st.some(s=>s.k===a.stage)).length;
+    return `<tr><td><span class="dot" style="background:${R.c}"></span> <b>${R.n}</b></td>
+     <td class="sub">${st.map(s=>s.n).join(', ')}</td><td class="rt"><b>${n}</b></td></tr>`}).join('')}
+   </tbody></table></div>
+ </div>`;
 }
-function advance(id){const a=APPS.find(x=>x.id===id),i=stIdx(a.stage);
-  if(i<STAGES.length-1){a.stage=STAGES[i+1].key;a.tl.forEach(e=>e.cur=false);a.tl.push({t:'Этап пройден: '+STAGES[i+1].nm,m:'сейчас · '+new Date().toLocaleDateString('ru-RU'),cur:true})}
-  render()}
-function newAppView(){
-  return `<div class="page-head"><div><h1>Новая заявка на экспертизу</h1><p>Заполните данные груза и приложите сопроводительные документы — заявка уйдёт в лабораторию</p></div></div>
-  <div class="note"><span class="ni">i</span><div>Для регистрации в НИП Кеден документы прикладываются заранее в формате <b>PDF (скан)</b>. Для курьерской поставки добавьте справку курьерской компании.</div></div>
-  <div class="formcard">
-    <div class="fg"><label>Направление</label><div class="seg"><label><input type="radio" name="dir" checked>Импорт (на оценку и оформление)</label><label><input type="radio" name="dir">Экспорт</label></div></div>
-    <div class="fg-row"><div class="fg"><label>Тип ценности</label><select><option>Драгметалл — ювелирные изделия</option><option>Драгметалл — слитки / аффинаж</option><option>Драгкамни</option><option>Лом / свободная партия</option></select></div>
-      <div class="fg"><label>Бренд / наименование</label><input placeholder="например, Cartier"></div></div>
-    <div class="fg-row"><div class="fg"><label>Количество мест</label><input placeholder="4"></div><div class="fg"><label>Вес брутто</label><input placeholder="2,38 кг"></div></div>
-    <div class="fg-row"><div class="fg"><label>Авианакладная (master)</label><input placeholder="020-XXXXXXXX"></div><div class="fg"><label>Поставка</label><select><option>СВХ ММА (аэропорт)</option><option>Другой СВХ</option><option>Курьерская</option></select></div></div>
-    <div class="fg"><label>Сопроводительные документы (PDF)</label><div class="drop">⬆ Перетащите сканы: акт таможенного наблюдения, авианакладная, инвойс / спецификация<div class="hint">Для курьерской поставки — справка курьерской компании</div></div></div>
-    <div style="display:flex;gap:10px;margin-top:6px"><button class="btn btn-green" onclick="alert('Прототип: заявка зарегистрирована и направлена в лабораторию.')">Отправить заявку</button><button class="btn" onclick="go('dash')">Отмена</button></div>
-  </div>`;
+
+function swimlane(){
+ const apps=DB.apps,W=1120,laneH=64,top=34;
+ const keys=Object.keys(ROLES);
+ const colW=(W-160)/STAGES.length;
+ let sv=`<svg viewBox="0 0 ${W} ${top+keys.length*laneH+34}" style="width:100%;height:auto;font-family:Inter,sans-serif">`;
+ // заголовки этапов
+ STAGES.forEach((s,i)=>{const x=160+i*colW+colW/2;
+  sv+=`<text x="${x}" y="16" font-size="9.5" fill="#6B7A72" text-anchor="middle">${s.n.length>12?s.n.slice(0,11)+'…':s.n}</text>`;
+  if(s.gov)sv+=`<rect x="${x-22}" y="21" width="44" height="11" rx="5.5" fill="#FBEFD7"/><text x="${x}" y="29.5" font-size="7.5" font-weight="700" fill="#B0710F" text-anchor="middle">ЭТАП 2</text>`;});
+ keys.forEach((k,li)=>{const R=ROLES[k],y=top+li*laneH;
+  sv+=`<rect x="0" y="${y}" width="${W}" height="${laneH-6}" rx="8" fill="${li%2?'#FAFCFB':'#F3F6F4'}"/>`;
+  sv+=`<rect x="0" y="${y}" width="5" height="${laneH-6}" rx="2.5" fill="${R.c}"/>`;
+  sv+=`<text x="14" y="${y+24}" font-size="11" font-weight="700" fill="#0C1C16">${R.n.split(' (')[0]}</text>`;
+  const st=STAGES.filter(s=>s.role===k);
+  sv+=`<text x="14" y="${y+39}" font-size="9" fill="#6B7A72">${st.length} этап${st.length>1?'а':''}</text>`;
+  STAGES.forEach((s,i)=>{ if(s.role!==k)return;
+   const x=160+i*colW+colW/2,n=apps.filter(a=>a.stage===s.k).length;
+   sv+=`<rect x="${x-colW/2+5}" y="${y+11}" width="${colW-10}" height="${laneH-28}" rx="8" fill="#fff" stroke="${R.c}" stroke-width="1.4"/>`;
+   sv+=`<text x="${x}" y="${y+28}" font-size="9.5" font-weight="600" fill="#0C1C16" text-anchor="middle">${s.n.length>11?s.n.slice(0,10)+'…':s.n}</text>`;
+   sv+=`<text x="${x}" y="${y+40}" font-size="8.5" fill="${n?R.c:'#9AA8A0'}" font-weight="${n?700:400}" text-anchor="middle">${n?n+' заявк'+(n===1?'а':n<5?'и':''):'—'}</text>`;
+  });
+ });
+ // соединительные стрелки
+ for(let i=0;i<STAGES.length-1;i++){
+  const a=STAGES[i],b=STAGES[i+1];
+  const x1=160+i*colW+colW-5,x2=160+(i+1)*colW+5;
+  const y1=top+keys.indexOf(a.role)*laneH+(laneH-6)/2,y2=top+keys.indexOf(b.role)*laneH+(laneH-6)/2;
+  sv+=`<path d="M${x1} ${y1} C ${x1+11} ${y1}, ${x2-11} ${y2}, ${x2} ${y2}" fill="none" stroke="#C2CFC8" stroke-width="1.4" marker-end="url(#swa)"/>`;
+ }
+ sv+=`<defs><marker id="swa" markerWidth="7" markerHeight="7" refX="5" refY="2.5" orient="auto"><path d="M0,0 L5,2.5 L0,5 Z" fill="#C2CFC8"/></marker></defs></svg>`;
+ return sv;
 }
-function docsView(){
-  const docs=APPS.filter(a=>a.client==='Aurum Trade').flatMap(a=>a.docs.filter(d=>!d.d.includes('ожид')).map(d=>({...d,id:a.id,brand:a.brand})));
-  return `<div class="page-head"><div><h1>Документы</h1><p>Все выданные документы по вашим грузам в одном месте</p></div></div>
-  <div class="panel"><div style="padding:6px 19px 10px">${docs.map(d=>`<div class="doc-row"><div class="doc-ic">PDF</div><div><div class="dn">${d.n}</div><div class="dd">${d.id} · ${d.brand}</div></div><div class="spacer"></div><button class="btn btn-sm">Скачать</button></div>`).join('')}</div></div>`;
+
+
+/* ===================== ЯЗЫК И ТЕМА ===================== */
+const DICT={
+ kk:{'Заявки':'Өтінімдер','Процесс':'Процесс','Новая заявка':'Жаңа өтінім','Тарифы':'Тарифтер','Комиссия':'Комиссия',
+ 'Отчёты':'Есептер','Главная':'Басты бет','Последние заявки':'Соңғы өтінімдер','Операции':'Операциялар','Кабинет':'Кабинет','Мои заявки':'Менің өтінімдерім',
+ 'Лаборатория':'Зертхана','Кабинет клиента':'Клиент кабинеті','Всего':'Барлығы','В работе':'Жұмыста',
+ 'Готовы документы':'Құжаттар дайын','Выдано':'Берілді','Реестр':'Тізілім','Все':'Барлығы','Активные':'Белсенді',
+ 'Импорт':'Импорт','СВХ':'УКҚ','Физлица':'Жеке тұлғалар','Тип':'Түрі','Заявитель':'Өтініш беруші',
+ 'Образцы':'Үлгілер','Этап':'Кезең','Статус':'Мәртебе','Заявок не найдено':'Өтінімдер табылмады',
+ 'Общее':'Жалпы','Экспертиза':'Сараптама','Документы':'Құжаттар','Расчёт':'Есептеу','История':'Тарих',
+ 'К реестру':'Тізілімге','Заявление':'Өтініш','Квитанция':'Түбіртек','Приём изделий':'Бұйымдарды қабылдау',
+ 'Опробование':'Сынама алу','Клеймение':'Таңбалау','Замеры':'Өлшеулер','Гос-этапы':'Мем. кезеңдер','Выдача':'Беру',
+ 'Новая':'Жаңа','Приём':'Қабылдау','Выдана':'Берілді','Эксперт':'Сарапшы','Оператор приёма':'Қабылдау операторы',
+ 'Специалист лаборатории':'Зертхана маманы','Импорт · СВХ':'Импорт · УКҚ','Реализаторы РК':'ҚР сатушылары',
+ 'Физические лица':'Жеке тұлғалар','Экспорт':'Экспорт','Выйти':'Шығу','Сбросить к исходным':'Бастапқыға қайтару',
+ 'Выручка':'Түсім','Металлы':'Металдар','Период':'Кезең','Печать':'Басып шығару','Скачать CSV':'CSV жүктеу',
+ 'Золото':'Алтын','Платина':'Платина','Серебро':'Күміс','Масса, г':'Массасы, г','Изделий':'Бұйымдар',
+ 'Сводка':'Жиынтық','Услуга':'Қызмет','Заявок':'Өтінімдер','Клиент':'Клиент','Документ':'Құжат'},
+ en:{'Заявки':'Applications','Процесс':'Process','Новая заявка':'New application','Тарифы':'Pricing','Комиссия':'Committee',
+ 'Отчёты':'Reports','Главная':'Home','Последние заявки':'Recent applications','Операции':'Operations','Кабинет':'Account','Мои заявки':'My applications',
+ 'Лаборатория':'Laboratory','Кабинет клиента':'Client account','Всего':'Total','В работе':'In progress',
+ 'Готовы документы':'Documents ready','Выдано':'Released','Реестр':'Registry','Все':'All','Активные':'Active',
+ 'Импорт':'Import','СВХ':'Bonded WH','Физлица':'Individuals','Тип':'Type','Заявитель':'Applicant',
+ 'Образцы':'Samples','Этап':'Stage','Статус':'Status','Заявок не найдено':'No applications found',
+ 'Общее':'General','Экспертиза':'Expertise','Документы':'Documents','Расчёт':'Pricing','История':'History',
+ 'К реестру':'Back to registry','Заявление':'Application','Квитанция':'Receipt','Приём изделий':'Intake',
+ 'Опробование':'Assay','Клеймение':'Hallmarking','Замеры':'Measurements','Гос-этапы':'Gov. stages','Выдача':'Release',
+ 'Новая':'New','Приём':'Intake','Выдана':'Released','Эксперт':'Expert','Оператор приёма':'Intake operator',
+ 'Специалист лаборатории':'Lab specialist','Импорт · СВХ':'Import · Bonded WH','Реализаторы РК':'KZ resellers',
+ 'Физические лица':'Individuals','Экспорт':'Export','Выйти':'Sign out','Сбросить к исходным':'Reset demo data',
+ 'Выручка':'Revenue','Металлы':'Metals','Период':'Period','Печать':'Print','Скачать CSV':'Download CSV',
+ 'Золото':'Gold','Платина':'Platinum','Серебро':'Silver','Масса, г':'Mass, g','Изделий':'Items',
+ 'Сводка':'Summary','Услуга':'Service','Заявок':'Applications','Клиент':'Client','Документ':'Document'}
+};
+let LANG=(()=>{try{return localStorage.getItem('gemlab.lang')||'ru'}catch(e){return 'ru'}})();
+let THEME=(()=>{try{return localStorage.getItem('gemlab.theme')||'light'}catch(e){return 'light'}})();
+function L(x){if(LANG==='ru')return x;const d=DICT[LANG];return (d&&d[x])||x}
+function setLang(v){LANG=v;try{localStorage.setItem('gemlab.lang',v)}catch(e){}
+ applyPrefs();nav();render();toast(v==='ru'?'Язык: русский':v==='kk'?'Тіл: қазақша':'Language: English')}
+function setTheme(v){THEME=v;try{localStorage.setItem('gemlab.theme',v)}catch(e){}
+ document.documentElement.setAttribute('data-theme',v);
+ ['themeSel','themeSel2'].forEach(id=>{const e=document.getElementById(id);if(e)e.value=v})}
+function applyPrefs(){document.documentElement.setAttribute('data-theme',THEME);
+ ['langSel','langSel2'].forEach(id=>{const e=document.getElementById(id);if(e)e.value=LANG});
+ ['themeSel','themeSel2'].forEach(id=>{const e=document.getElementById(id);if(e)e.value=THEME})}
+function logout(){document.getElementById('app').classList.add('hide');
+ document.getElementById('login').classList.remove('hide');CUR=null;VIEW='dash';window.scrollTo(0,0);
+ SLIDE=0;renderLoginHero()}
+
+/* ===================== ОТЧЁТЫ ===================== */
+function metalTotals(apps){const r={};
+ apps.forEach(a=>a.samples.forEach(s=>{const m=s.met||'—';
+  r[m]=r[m]||{n:0,mass:0,ch:0};r[m].n+=(+s.qty||0);r[m].mass+=(+s.mass||0);r[m].ch+=chim(s)}));
+ return r}
+function revenue(apps){let s1=0,s2=0;const byServ={};
+ apps.forEach(a=>calcRows(a).forEach(r=>{s1+=r.sum;s2+=r.nds;
+  byServ[r.n]=byServ[r.n]||{qty:0,sum:0,nds:0};byServ[r.n].qty+=r.qty;byServ[r.n].sum+=r.sum;byServ[r.n].nds+=r.nds}));
+ return {s1,s2,byServ}}
+function csv(name,rows){
+ const b=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(';')).join('\n');
+ try{const bl=new Blob(['\ufeff'+b],{type:'text/csv;charset=utf-8'});
+  const u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download=name;a.click();
+  URL.revokeObjectURL(u);toast('Файл выгружен')}catch(e){toast('Выгрузка недоступна')}}
+function expReg(){const done=DB.apps.filter(a=>a.generated);
+ csv('reestr-dokumentov.csv',[['Заявка','Тип','Клиент','Заключение','Протокол','Акт','Квитанция','Дата']]
+  .concat(done.map(a=>[a.id,TYPES[a.type].n,a.client,a.nums.zakl||'—',a.nums.protokol,a.nums.akt,a.kvitNo,a.kvitDate])))}
+function expDgd(){const out=DB.apps.filter(a=>a.stage==='vydacha');
+ csv('otchet-dgd.csv',[['Заявка','Клиент','БИН/ИИН','Образцов','Заключение','Дата выдачи']]
+  .concat(out.map(a=>[a.id,a.client,a.bin,a.samples.length,a.nums.zakl||'—',(a.sd&&a.sd.vydacha)||a.kvitDate])))}
+function repV(){
+ const apps=DB.apps,done=apps.filter(a=>a.generated),out=apps.filter(a=>a.stage==='vydacha');
+ const mt=metalTotals(apps),rev=revenue(apps);
+ const byType=Object.entries(TYPES).map(([k,T])=>({T,n:apps.filter(a=>a.type===k).length})).filter(x=>x.n);
+ const k=(l,v,d,c)=>`<div class="kpi"><div class="l"><span class="dot" style="background:${c}"></span>${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;
+ return `<div class="ph"><div><h1>${L('Отчёты')}</h1><p>Сводные данные по заявкам, документам, металлам и выручке</p></div>
+  <div class="sp"></div><button class="btn no-print" onclick="window.print()">${L('Печать')}</button></div>
+ <div class="kpis">
+  ${k(L('Заявок'),apps.length,'всего в системе','var(--blue)')}
+  ${k(L('Документы'),done.length,'комплектов сформировано','var(--green)')}
+  ${k(L('Выдано'),out.length,'заявок закрыто','var(--green-d)')}
+  ${k(L('Выручка'),(rev.s2/1000).toFixed(0)+' тыс','₸ с НДС','var(--amber)')}</div>
+
+ <div class="panel" style="margin-bottom:16px"><div class="pnh"><h3>${L('Выручка')} по услугам</h3><div class="sp"></div>
+  <span class="sub">по всем заявкам, НДС 16%</span></div>
+ <table class="t"><thead><tr><th>${L('Услуга')}</th><th class="rt">Кол-во</th><th class="rt">Без НДС, ₸</th><th class="rt">С НДС, ₸</th></tr></thead><tbody>
+ ${Object.entries(rev.byServ).map(([n,v])=>`<tr><td>${n}</td><td class="rt">${v.qty}</td>
+  <td class="rt">${v.sum.toLocaleString('ru-RU')}</td><td class="rt">${v.nds.toLocaleString('ru-RU')}</td></tr>`).join('')}
+ <tr style="background:var(--green-soft)"><td><b>ИТОГО</b></td><td></td>
+  <td class="rt"><b>${rev.s1.toLocaleString('ru-RU')}</b></td><td class="rt"><b>${rev.s2.toLocaleString('ru-RU')}</b></td></tr>
+ </tbody></table></div>
+
+ <div class="grid2" style="margin-bottom:16px">
+  <div class="panel"><div class="pnh"><h3>${L('Металлы')}</h3></div>
+   <table class="t"><thead><tr><th>Металл</th><th class="rt">${L('Изделий')}</th><th class="rt">${L('Масса, г')}</th><th class="rt">Хим. чистая, г</th></tr></thead><tbody>
+   ${Object.entries(mt).map(([m,v])=>`<tr><td><b>${L(m)}</b></td><td class="rt">${v.n}</td>
+    <td class="rt">${v.mass.toFixed(2)}</td><td class="rt"><b>${v.ch.toFixed(3)}</b></td></tr>`).join('')||'<tr><td colspan="4" class="sub">нет данных</td></tr>'}
+   </tbody></table></div>
+  <div class="panel"><div class="pnh"><h3>${L('Заявок')} по типам</h3></div>
+   <table class="t"><thead><tr><th>${L('Тип')}</th><th class="rt">${L('Заявок')}</th><th class="rt">Доля</th></tr></thead><tbody>
+   ${byType.map(x=>`<tr><td><span class="tag ${x.T.cls}">${L(x.T.n)}</span></td><td class="rt"><b>${x.n}</b></td>
+    <td class="rt">${Math.round(x.n/apps.length*100)}%</td></tr>`).join('')}
+   </tbody></table></div>
+ </div>
+
+ <div class="panel" style="margin-bottom:16px"><div class="pnh"><h3>Реестр выданных документов</h3><div class="sp"></div>
+  <button class="btn sm no-print" onclick="expReg()">${L('Скачать CSV')}</button></div>
+ <table class="t"><thead><tr><th>Заявка</th><th>${L('Тип')}</th><th>${L('Клиент')}</th><th>Заключение</th><th>Протокол</th><th>Акт</th><th>Квитанция</th></tr></thead><tbody>
+ ${done.map(a=>`<tr class="row" onclick="openApp('${a.id}')"><td class="idc">${a.id}</td>
+  <td><span class="tag ${TYPES[a.type].cls}">${L(TYPES[a.type].n)}</span></td><td>${a.client}</td>
+  <td>${a.nums.zakl?'№'+a.nums.zakl:'—'}</td><td>№${a.nums.protokol}</td><td>№${a.nums.akt}</td><td>№${a.kvitNo}</td></tr>`).join('')
+  ||'<tr><td colspan="7" style="padding:24px;text-align:center;color:var(--muted)">Документы ещё не формировались</td></tr>'}
+ </tbody></table></div>
+
+ <div class="panel"><div class="pnh"><h3>Отчёт для ДГД · выданные грузы</h3><div class="sp"></div>
+  <button class="btn sm no-print" onclick="expDgd()">${L('Скачать CSV')}</button></div>
+ <table class="t"><thead><tr><th>Заявка</th><th>${L('Клиент')}</th><th>БИН / ИИН</th><th class="rt">${L('Образцы')}</th><th>Заключение</th><th>Дата выдачи</th></tr></thead><tbody>
+ ${out.map(a=>`<tr class="row" onclick="openApp('${a.id}')"><td class="idc">${a.id}</td><td>${a.client}</td><td>${a.bin}</td>
+  <td class="rt">${a.samples.length}</td><td>${a.nums.zakl?'№'+a.nums.zakl:'—'}</td><td>${(a.sd&&a.sd.vydacha)||a.kvitDate}</td></tr>`).join('')
+  ||'<tr><td colspan="6" style="padding:24px;text-align:center;color:var(--muted)">Нет выданных заявок</td></tr>'}
+ </tbody></table></div>
+ <div class="note a" style="margin-top:16px"><span class="i">!</span><div>Формы ежедневного и ежеквартального отчёта ДГД требуют уточнения у лаборатории — после этого выгрузка будет соответствовать утверждённому бланку.</div></div>`;
 }
-function svhView(){
-  const groups=[{k:['submitted','accepted'],t:'Ожидают приёмки на СВХ',c:'var(--amber)'},{k:['received','keden_mvh'],t:'Размещены · в НИП Кеден',c:'var(--blue)'},{k:['expertise','docs','permit','declar'],t:'Экспертиза и оформление',c:'var(--green)'}];
-  return `<div class="page-head"><div><h1>Приёмка на СВХ</h1><p>Сверка мест с сопроводительными документами · осмотр пломб · журналы и краткие номера</p></div></div>
-  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px" class="svh-cols">
-  ${groups.map(g=>`<div class="panel"><div class="panel-head"><span style="width:9px;height:9px;border-radius:50%;background:${g.c};display:inline-block"></span><h3 style="margin-left:8px">${g.t}</h3></div>
-    <div style="padding:11px">${APPS.filter(a=>g.k.includes(a.stage)).map(a=>`<div onclick="open('${a.id}')" style="cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:10px" onmouseover="this.style.background='var(--soft)'" onmouseout="this.style.background='#fff'">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px"><span class="id-cell" style="font-size:13px">${a.id}</span><span class="dir ${a.dir}">${a.dir==='imp'?'ИМП':'ЭКС'}</span></div>
-      <div class="sub">${a.brand}</div><div class="sub" style="margin-top:5px">${a.places} мест · ${a.weight}${a.shortNo!=='—'?' · '+a.shortNo:''}</div></div>`).join('')||'<div class="sub" style="padding:14px;text-align:center">Нет заявок</div>'}</div></div>`).join('')}
-  </div><style>@media(max-width:980px){.svh-cols{grid-template-columns:1fr!important}}</style>`;
-}
-function intgView(){
-  const cards=[
-    {n:'НИП «Кеден»',url:'keden.kgd.gov.kz',mode:'rpa',modeT:'Ассистир. + ЭЦП',rows:[['Назначение','МВХ, разрешит. документы, ИМ 40'],['Авторизация','ЭЦП через NCALayer'],['Режим','Подготовка формы + подпись оператором'],['Последняя синхр.','12.06 · 17:20']]},
-    {n:'Система техрегулирования',url:'techreg.kezekte.kz',mode:'rpa',modeT:'По API / ассистир.',rows:[['Назначение','Реестр сертификатов соответствия'],['Авторизация','ЭЦП'],['Статус доступа','запрошен у владельца ИС'],['Последняя синхр.','—']]},
-    {n:'Почтовый шлюз',url:'mail · PDF-обмен',mode:'api',modeT:'API',rows:[['Назначение','Приём сканов, отправка готовых актов'],['Формат','PDF (скан)'],['Парсинг','авто-распознавание реквизитов'],['Последняя синхр.','14.06 · 18:30']]},
-  ];
-  return `<div class="page-head"><div><h1>Интеграции</h1><p>Контур обмена с государственными системами и каналами связи</p></div></div>
-  <div class="note"><span class="ni">!</span><div><b>Ключевая особенность:</b> НИП «Кеден» и система техрегулирования авторизуются через <b>ЭЦП (NCALayer)</b>. Там, где владелец ИС не предоставляет открытый API, портал готовит заполненную форму и пакет документов, а подпись и отправку выполняет оператор — это снимает риск по срокам и сохраняет юридическую значимость.</div></div>
-  <div class="intg-grid">${cards.map(c=>`<div class="intg-card"><h4><span style="width:9px;height:9px;border-radius:50%;background:${c.mode==='api'?'var(--green)':'var(--amber)'};display:inline-block"></span>${c.n}</h4><div class="url">${c.url}</div><div style="margin-bottom:11px"><span class="modepill ${c.mode}">${c.modeT}</span></div>${c.rows.map(r=>`<div class="meta"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>`).join('')}</div>`;
-}
-function reportView(){
-  const released=APPS.filter(a=>a.stage==='released');
-  return `<div class="page-head"><div><h1>Ежедневный отчёт в ДГД</h1><p>Формируется автоматически по выданным грузам · подписывается ЭЦП ответственного сотрудника</p></div><div class="spacer"></div><button class="btn btn-green">Сформировать и подписать ЭЦП</button></div>
-  <div class="panel"><div class="panel-head"><h3>Выдачи за 30.05.2026</h3></div>
-  <table><thead><tr><th>№ заявки</th><th>Декларация</th><th>Клиент</th><th>Мест</th><th>Статус</th></tr></thead><tbody>
-  ${released.map(a=>`<tr class="row" onclick="open('${a.id}')"><td class="id-cell">${a.id}</td><td>ИМ 40 · зелёный</td><td>${a.client}</td><td>${a.places}</td><td><span class="st s-done"><span class="d"></span>Выдан</span></td></tr>`).join('')}
-  </tbody></table></div>
-  <div class="note" style="margin-top:18px"><span class="ni">i</span><div>Ежегодно обновляемые документы СВХ (договор аренды, поверка весов, страхование, пропуска сотрудников ИЛ) портал отслеживает по срокам и заранее напоминает ответственному.</div></div>`;
-}
+
+/* ===================== ИСТОРИЯ ===================== */
+function parseDT(s){if(!s)return null;const m=String(s).match(/(\d{2})\.(\d{2})\.(\d{4})[,\s]+(\d{1,2}):(\d{2})/);
+ if(!m)return null;return new Date(+m[3],+m[2]-1,+m[1],+m[4],+m[5])}
+function durTxt(a,b){const d1=parseDT(a),d2=parseDT(b);if(!d1||!d2)return '';
+ const mn=Math.round((d2-d1)/60000);if(mn<0)return '';
+ if(mn<60)return mn+' мин';const h=Math.floor(mn/60);if(h<24)return h+' ч '+(mn%60?mn%60+' мин':'');
+ return Math.floor(h/24)+' дн '+(h%24?h%24+' ч':'')}
+function tHist(a){const cur=si(a.stage),sd=a.sd||{};
+ return `<div class="note b"><span class="i">i</span><div>Каждый этап фиксируется автоматически: кто ответственен, когда пройден и сколько времени занял. Это основа для контроля сроков и поиска узких мест.</div></div>
+ <div class="grid2">
+ <div class="panel"><div class="pnh"><h3>Прохождение этапов</h3></div><div style="padding:16px 18px">
+  ${STAGES.map((s,i)=>{const R=ROLES[s.role],done=i<cur,now=i===cur;
+   const dt=sd[s.k],prev=i>0?sd[STAGES[i-1].k]:null,dur=done&&dt&&prev?durTxt(prev,dt):'';
+   return `<div style="display:flex;gap:12px;padding-bottom:${i===STAGES.length-1?0:14}px;position:relative">
+    <div style="position:relative;flex:none;width:26px">
+     ${i<STAGES.length-1?`<div style="position:absolute;left:12px;top:24px;bottom:-14px;width:2px;background:${done?'var(--green)':'var(--line)'}"></div>`:''}
+     <div style="width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:11px;font-weight:800;font-family:Manrope;
+      background:${done?'var(--green)':now?'var(--ink)':'#fff'};color:${done||now?'#fff':'var(--muted)'};
+      border:2px solid ${done?'var(--green)':now?'var(--ink)':'var(--line)'};${now?'box-shadow:0 0 0 4px rgba(14,159,110,.18)':''}">${done?'✓':i+1}</div>
+    </div>
+    <div style="flex:1;padding-top:2px">
+     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <b style="font-size:13px;color:${done||now?'var(--ink)':'var(--muted)'}">${L(s.n)}</b>
+      ${s.gov?'<span class="pill a" style="font-size:9.5px">этап 2</span>':''}
+      ${now?'<span class="pill" style="font-size:9.5px">текущий</span>':''}
+     </div>
+     <div style="font-size:11.5px;color:var(--muted);margin-top:2px">
+      <span style="color:${R.c};font-weight:600">${L(R.n)}</span>
+      ${dt?' · '+dt:done?'':' · ожидается'}${dur?' · заняло '+dur:''}
+     </div>
+    </div></div>`}).join('')}
+ </div></div>
+ <div class="panel"><div class="pnh"><h3>Журнал действий</h3></div>
+  <div style="padding:16px 18px"><div class="tl">${a.hist.slice().reverse().map(h=>`<div class="tli"><span class="td"></span>
+  <div class="tt">${h[0]}</div><div class="tm">${h[1]}</div></div>`).join('')}</div></div></div>
+ </div>`}
+
+/* ===================== ТАРИФЫ / КОМИССИЯ ===================== */
+function tUpd(i,v){DB.tarif[i].price=parseInt(String(v).replace(/\D/g,''))||0;save();render();toast('Тариф обновлён')}
+function tarifV(){return `<div class="ph"><div><h1>${L('Тарифы')}</h1><p>Справочник услуг — применяется при расчёте квитанции</p></div></div>
+ <div class="panel"><table class="t"><thead><tr><th>Услуга</th><th class="rt" style="width:150px">Цена без НДС, ₸</th><th class="rt">С НДС (16%)</th><th>Применение</th></tr></thead><tbody>
+ ${DB.tarif.map((t,i)=>`<tr><td><b>${t.n}</b></td>
+  <td class="rt"><input value="${t.price}" onchange="tUpd(${i},this.value)" style="width:120px;text-align:right;border:1px solid var(--line);border-radius:8px;padding:6px 9px;background:var(--soft)"></td>
+  <td class="rt">${Math.round(t.price*1.16).toLocaleString('ru-RU')}</td>
+  <td class="sub">${t.mode==='gov'?'только при акте госконтроля':t.mode==='doc'?'если формируется документ':'всегда'}</td></tr>`).join('')}
+ </tbody></table></div>
+ <div class="note a" style="margin-top:16px"><span class="i">!</span><div>Требует уточнения у лаборатории: диапазоны свыше 50 изделий и отдельные ставки для серебра.</div></div>`}
+function kmDel(i){if(DB.komissiya.length<=3){toast('Комиссия не может быть меньше 3 человек');return}DB.komissiya.splice(i,1);save();render()}
+function kmAdd(){const f=prompt('ФИО:');if(!f)return;const d=prompt('Должность:','Специалист 1 категории')||'Эксперт';DB.komissiya.push({fio:f,dol:d});save();render();toast('Добавлен')}
+function komisV(){return `<div class="ph"><div><h1>${L('Комиссия')}</h1><p>Состав подставляется в протокол, заключение и акт</p></div><div class="sp"></div>
+ <button class="btn g" onclick="kmAdd()">＋ Добавить</button></div>
+ <div class="panel"><table class="t"><thead><tr><th>ФИО</th><th>Должность</th><th></th></tr></thead><tbody>
+ ${DB.komissiya.map((m,i)=>`<tr><td><b>${m.fio}</b></td><td>${m.dol}</td><td class="rt"><button class="xdel" onclick="kmDel(${i})">×</button></td></tr>`).join('')}
+ </tbody></table></div>
+ <div class="note ${DB.komissiya.length>=3?'g':'a'}" style="margin-top:16px"><span class="i">${DB.komissiya.length>=3?'✓':'!'}</span>
+ <div>В комиссии ${DB.komissiya.length} чел. Протокол испытаний подписывается комиссией в составе не менее трёх человек.</div></div>`}
+
+/* старт: витрина на странице входа */
+applyPrefs();renderLoginHero();
 </script>
 </body>
 </html>
