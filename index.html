@@ -190,7 +190,7 @@ table.t{width:100%;border-collapse:collapse}
 
 
 /* ===== ВИТРИНА НА ВХОДЕ ===== */
-.lhero{padding:0;position:relative;overflow:hidden;background:#0B2018}
+.lhero{padding:0;position:relative;overflow:hidden;background:#06231A}
 .lhero .slides{position:absolute;inset:0}
 .lhero .slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
  padding:56px 52px 92px;gap:8px;opacity:0;transform:scale(1.04);transition:opacity .8s ease,transform .8s ease;pointer-events:none}
@@ -228,17 +228,18 @@ table.t{width:100%;border-collapse:collapse}
 .slide .art{width:330px;flex:none;position:relative;z-index:2;display:grid;place-items:center}
 .slide .art svg{width:100%;height:auto;filter:drop-shadow(0 14px 30px rgba(0,0,0,.45))}
 .slide .bg{position:absolute;inset:0;z-index:0}
+.slide .veins{position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:.8;pointer-events:none}
 .slide .glow{position:absolute;z-index:1;border-radius:50%;filter:blur(46px);opacity:.55}
 .bstat{display:flex;gap:26px;margin-top:4px}
 .bstat .n{font-family:Manrope;font-weight:800;font-size:26px;line-height:1}
 .bstat .c{font-size:11.5px;opacity:.75;margin-top:3px}
-.bbtn{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#0C1C16;border:0;font-weight:700;font-size:13.5px;padding:11px 20px;border-radius:11px}
+.bbtn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(160deg,#EBD09B,#B08A33);color:#33260A;border:0;font-weight:700;font-size:13.5px;padding:11px 20px;border-radius:11px}
 .bbtn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,0,0,.25)}
 .bbtn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.34);margin-left:9px}
 .hnav{position:absolute;bottom:18px;right:22px;z-index:6;display:flex;gap:8px;align-items:center}
 .hdots{position:absolute;bottom:22px;left:40px;z-index:6;display:flex;gap:7px}
 .hdot{width:26px;height:4px;border-radius:3px;background:rgba(255,255,255,.32);border:0;padding:0;transition:.3s}
-.hdot.on{background:#fff;width:40px}
+.hdot.on{background:linear-gradient(90deg,#EBD09B,#B08A33);width:40px}
 .harr{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.12);color:#fff;font-size:15px;display:grid;place-items:center;backdrop-filter:blur(4px)}
 .harr:hover{background:rgba(255,255,255,.26)}
 .spk{animation:spk 2.6s ease-in-out infinite;transform-origin:center}
@@ -349,11 +350,11 @@ document.getElementById('g2').innerHTML='<svg width="30" height="30" viewBox="0 
 
 /* ===================== СПРАВОЧНИКИ ===================== */
 const TYPES={
- imp:{n:'Импорт',cls:'imp',gov:['keden','techreg'],docs:['prilozh','protokol','zakl','akt','kvit']},
  svh:{n:'Импорт · СВХ',cls:'svh',gov:['keden','techreg','dht'],docs:['prilozh','protokol','zakl','akt','kvit']},
+ eaes:{n:'Ввоз из ЕАЭС/СНГ',cls:'imp',gov:['techreg'],docs:['prilozh','protokol','zakl','akt','kvit']},
  rea:{n:'Реализаторы РК',cls:'rea',gov:['techreg'],docs:['prilozh','protokol','zakl','akt','kvit']},
  fiz:{n:'Физические лица',cls:'fiz',gov:[],docs:['prilozh','protokol','akt','kvit']},
- exp:{n:'Экспорт',cls:'exp',gov:['keden','techreg'],docs:['prilozh','protokol','zakl','akt','kvit']}
+ exp:{n:'Экспорт',cls:'exp',gov:['keden'],docs:['prilozh','protokol','zakl','akt','kvit']}
 };
 const GOVN={keden:'НИП «Кеден»',techreg:'techreg / ektrm',dht:'ДХТ'};
 const STAGES=[
@@ -384,17 +385,17 @@ const NDS=0.16;
 
 /* ===================== БАЗОВЫЕ ДАННЫЕ ===================== */
 function seed(){return{
- counters:{zakl:278,protokol:388,akt:134,kvit:361,app:361},
- komissiya:[{fio:'Чуланова Г.К.',dol:'Специалист 1 категории'},
-            {fio:'Спагалиев Н.А.',dol:'Геммолог'},
-            {fio:'Кисамбиева Ш.К.',dol:'Специалист 1 категории'}],
+ counters:{zakl:279,protokol:389,akt:135,kvit:362,app:362},
+ komissiya:[{fio:'Чуланова Г.К.',dol:'Специалист 1 категории',cert:'GOST-2026-8841',sig:0},
+            {fio:'Спагалиев Н.А.',dol:'Геммолог',cert:'GOST-2026-8842',sig:1},
+            {fio:'Кисамбиева Ш.К.',dol:'Специалист 1 категории',cert:'GOST-2026-8843',sig:2}],
  tarif:[{n:'Изделия с камнями (от 1 до 50 шт)',price:19500,mode:'always'},
         {n:'Экспертное заключение',price:5000,mode:'doc',doc:'zakl'},
         {n:'Акт экспертизы',price:2500,mode:'doc',doc:'akt'},
         {n:'Протокол испытаний',price:2500,mode:'doc',doc:'protokol',qty:2},
         {n:'Акт госконтроля',price:20000,mode:'gov'}],
  apps:[
-  {id:'GL-2026-0360',type:'imp',client:'Aurum Trade',bin:'190840007357',izg:'Van Cleef & Arpels / Cartier',
+  {id:'GL-2026-0360',type:'svh',client:'Aurum Trade',bin:'190840007357',izg:'Van Cleef & Arpels / Cartier',
    invoice:'INV-VCA-8841',zayavl:'27.07.2026',kvitNo:'360',kvitDate:'31.07.2026',stage:'prilozh',generated:false,
    cond:{temp:'25,1',vlaga:'29,1',davl:'92',napr:'220',chast:'50'},nums:{zakl:'277',protokol:'387',akt:'133'},
    predyav:'Брокер · Сериков Б., доверенность №14 от 20.07.2026',
@@ -406,6 +407,11 @@ function seed(){return{
    kleim:[{met:'Золото',opr:3,cnt:6,proba:750,sht:3,ott:3},{met:'Платина',opr:1,cnt:2,proba:950,sht:1,ott:1}],
    gov:{},files:['Заявление.pdf','Инвойс VCA-8841.pdf','Доверенность №14.pdf'],
    sd:{zayav:'27.07.2026 09:14',kvit:'31.07.2026 10:02',priem:'31.07.2026 11:20',oprob:'31.07.2026 14:05',kleim:'31.07.2026 15:30'},
+   crm:{deal:'B24-4471',status:'В работе',manager:'Ерботина Ж.',sync:'31.07.2026 10:05'},signs:{},
+   svh:{regNo:'55302/310726/520084',transit:'55301/310726/000571',code:'55301',country:'Франция',
+        vehicle:'909 AHA 02',goods:'Ювелирные изделия',places:4,gross:2.38,cost:312400,
+        carrier:'Aurum Trade через Серикова Б.',carrierCountry:'Казахстан',
+        placedAt:'31.07.2026 / 11:20',box:'СВХ',dt:'',released:''},
    hist:[['Заявление принято','27.07.2026 09:14'],['Квитанция №360 выписана','31.07.2026 10:02'],
          ['Изделия приняты, 4 образца','31.07.2026 11:20'],['Опробование РФС проведено','31.07.2026 14:05'],
          ['Клеймение выполнено','31.07.2026 15:30']]},
@@ -417,7 +423,28 @@ function seed(){return{
     {art:'TF-5522',ind:'TA110024',nm:'Серьги',qty:2,mass:12.30,metalMass:12.30,met:'Золото',proba:750,m1:0,m2:0,vst:'',cnt:0,kar:0,country:'США'}],
    kleim:[],gov:{},files:['Заявление.pdf','Инвойс TF-3390.pdf'],
    sd:{zayav:'29.07.2026 10:00',kvit:'01.08.2026 09:15',priem:'01.08.2026 10:40'},
+   crm:{deal:'B24-4478',status:'В работе',manager:'Рахимжанов А.',sync:'01.08.2026 09:20'},signs:{},
+   svh:{regNo:'55302/250826/520098',transit:'55301/250826/000626',code:'55301',country:'Тайланд',
+        vehicle:'838 CU 02',goods:'Ювелирные изделия',places:2,gross:22.32,cost:83248.53,
+        carrier:'АО Казахювелир через Рахимжанова А.',carrierCountry:'Казахстан',
+        placedAt:'25.08.2026 / 10:40',box:'СВХ',dt:'',released:''},
+   svh:{regNo:'55302/250826/520098',transit:'55301/250826/000626',code:'55301',country:'Тайланд',
+        vehicle:'838 CU 02',goods:'Ювелирные изделия',places:2,gross:22.32,cost:83248.53,
+        carrier:'АО Казахювелир через Рахимжанова А.',carrierCountry:'Казахстан',
+        placedAt:'25.08.2026 / 10:40',box:'СВХ',dt:'',released:''},
    hist:[['Заявление принято','29.07.2026 10:00'],['Квитанция №361 выписана','01.08.2026 09:15'],['Изделия приняты, 2 образца','01.08.2026 10:40']]},
+  {id:'GL-2026-0359',type:'eaes',client:'ТОО Алтын Орда',bin:'080340006712',izg:'Красцветмет (Россия)',
+   invoice:'без инвойса · проверка по факту',zayavl:'28.07.2026',kvitNo:'359',kvitDate:'28.07.2026',
+   stage:'prilozh',generated:false,cond:{temp:'25,0',vlaga:'29,0',davl:'92',napr:'220',chast:'50'},
+   nums:{zakl:'276',protokol:'386',akt:'132'},predyav:'Логист · Абдуллаев Р.',
+   crm:{deal:'B24-4476',status:'В работе',manager:'Рахимжанов А.',sync:'28.07.2026 11:30'},signs:{},
+   samples:[{art:'КЦМ-118',ind:'AO550021',nm:'Цепь якорного плетения',qty:12,mass:184.6,metalMass:184.6,met:'Золото',proba:585,m1:0,m2:0,vst:'',cnt:0,kar:0,country:'Россия'},
+            {art:'КЦМ-204',ind:'AO550022',nm:'Кольца обручальные',qty:30,mass:96.4,metalMass:96.4,met:'Золото',proba:585,m1:0,m2:0,vst:'',cnt:0,kar:0,country:'Россия'}],
+   kleim:[],gov:{},files:['Заявление.pdf','Накладная.pdf'],
+   sd:{zayav:'28.07.2026 09:40',kvit:'28.07.2026 10:00',priem:'28.07.2026 11:20',oprob:'28.07.2026 14:00',kleim:'28.07.2026 16:00'},
+   hist:[['Заявление принято','28.07.2026 09:40'],['Квитанция №359 выписана','28.07.2026 10:00'],
+         ['Изделия приняты по факту (инвойс отсутствует)','28.07.2026 11:20'],
+         ['Опробование проведено','28.07.2026 14:00'],['Клеймение выполнено','28.07.2026 16:00']]},
   {id:'GL-2026-0357',type:'fiz',client:'Сериков Б.',bin:'ИИН 870512300123',izg:'—',invoice:'—',
    zayavl:'23.07.2026',kvitNo:'357',kvitDate:'23.07.2026',stage:'vydacha',generated:true,
    cond:{temp:'25,0',vlaga:'28,5',davl:'92',napr:'220',chast:'50'},nums:{protokol:'384',akt:'130'},
@@ -425,10 +452,42 @@ function seed(){return{
     {art:'—',ind:'—',nm:'Кольцо обручальное',qty:2,mass:6.80,metalMass:6.80,met:'Золото',proba:585,m1:58.62,m2:58.58,vst:'',cnt:0,kar:0,country:'—'}],
    kleim:[{met:'Золото',opr:2,cnt:2,proba:585,sht:2,ott:2}],gov:{},files:['Заявление.pdf'],
    sd:{zayav:'23.07.2026 11:00',kvit:'23.07.2026 11:10',priem:'23.07.2026 11:20',oprob:'23.07.2026 13:00',kleim:'23.07.2026 14:00',prilozh:'23.07.2026 14:20',doc:'23.07.2026 15:00',gov:'23.07.2026 15:10',vydacha:'23.07.2026 16:30'},
+   crm:null,signs:{protokol:[{fio:'Чуланова Г.К.',at:'23.07.2026 15:02',cert:'GOST-2026-8841',sig:0},
+     {fio:'Спагалиев Н.А.',at:'23.07.2026 15:06',cert:'GOST-2026-8842',sig:1},
+     {fio:'Кисамбиева Ш.К.',at:'23.07.2026 15:11',cert:'GOST-2026-8843',sig:2}],
+    akt:[{fio:'Чуланова Г.К.',at:'23.07.2026 15:14',cert:'GOST-2026-8841',sig:0}]},
    hist:[['Заявление принято','23.07.2026 11:00'],['Квитанция №357 выписана','23.07.2026 11:10'],
          ['Изделия приняты','23.07.2026 11:20'],['Опробование проведено','23.07.2026 13:00'],
          ['Клеймение выполнено','23.07.2026 14:00'],['Замеры внесены','23.07.2026 14:20'],
-         ['Документы сформированы','23.07.2026 15:00'],['Выдано клиенту','23.07.2026 16:30']]}
+         ['Документы сформированы','23.07.2026 15:00'],['Выдано клиенту','23.07.2026 16:30']]},
+  {id:'GL-2026-0362',type:'svh',client:'ТОО Амадео Центральная Азия',bin:'150640014229',izg:'Van Cleef & Arpels',
+   invoice:'INV-AM-2210',zayavl:'24.08.2026',kvitNo:'362',kvitDate:'24.08.2026',stage:'gov',generated:true,
+   cond:{temp:'24,9',vlaga:'29,4',davl:'92',napr:'220',chast:'50'},nums:{zakl:'279',protokol:'389',akt:'135'},
+   predyav:'Брокер · Ерботина Ж., доверенность №21',
+   crm:{deal:'B24-4482',status:'Счёт выставлен',manager:'Ерботина Ж.',sync:'24.08.2026 12:10'},signs:{},
+   samples:[{art:'VCA-7781',ind:'AM220301',nm:'Колье Perlee',qty:4,mass:38.2,metalMass:34.6,met:'Золото',proba:750,m1:75.11,m2:75.14,vst:'',cnt:0,kar:0,country:'Германия'}],
+   kleim:[{met:'Золото',opr:4,cnt:8,proba:750,sht:4,ott:4}],gov:{},files:['Заявление.pdf','Транзитная декларация.pdf'],
+   svh:{regNo:'55302/240826/520097',transit:'55301/240826/000622',code:'55301',country:'Германия',
+        vehicle:'909 AHA 02',goods:'Ювелирные изделия',places:4,gross:38.2,cost:194334.05,
+        carrier:'ТОО Амадео Центральная Азия через Ерботину Ж.',carrierCountry:'Казахстан',
+        placedAt:'24.08.2026 / 14:15',box:'СВХ',dt:'',released:''},
+   sd:{zayav:'24.08.2026 09:00',kvit:'24.08.2026 09:20',priem:'24.08.2026 14:15',oprob:'24.08.2026 16:00',
+       kleim:'24.08.2026 17:10',prilozh:'25.08.2026 09:30',doc:'25.08.2026 11:00'},
+   hist:[['Заявление принято','24.08.2026 09:00'],['Груз размещён на СВХ','24.08.2026 14:15'],['Документы сформированы','25.08.2026 11:00']]},
+  {id:'GL-2026-0350',type:'svh',client:'TOO Viled Fashion',bin:'090740001544',izg:'Tiffany & Co.',
+   invoice:'INV-VF-1180',zayavl:'20.08.2026',kvitNo:'350',kvitDate:'20.08.2026',stage:'vydacha',generated:true,
+   cond:{temp:'25,2',vlaga:'28,8',davl:'92',napr:'220',chast:'50'},nums:{zakl:'271',protokol:'380',akt:'126'},
+   predyav:'Клиент',crm:{deal:'B24-4460',status:'Оплачено',manager:'Ерботина Ж.',sync:'22.08.2026 16:40'},signs:{},
+   samples:[{art:'TF-9902',ind:'VF110088',nm:'Браслет Tiffany T',qty:4,mass:26.67,metalMass:24.1,met:'Золото',proba:585,m1:58.62,m2:58.66,vst:'',cnt:0,kar:0,country:'США'}],
+   kleim:[{met:'Золото',opr:4,cnt:8,proba:585,sht:4,ott:4}],gov:{keden:'ИМ 40 · 55301/220826/0004410'},files:['Заявление.pdf'],
+   svh:{regNo:'55302/200826/520093',transit:'55301/200826/000611',code:'55301',country:'США',
+        vehicle:'',goods:'Ювелирные изделия',places:4,gross:26.67,cost:152141,
+        carrier:'TOO Viled Fashion',carrierCountry:'Казахстан',
+        placedAt:'20.08.2026 / 11:05',box:'СВХ',dt:'55301/220826/0004410',released:'22.08.2026'},
+   sd:{zayav:'20.08.2026 09:00',kvit:'20.08.2026 09:10',priem:'20.08.2026 11:05',oprob:'20.08.2026 13:00',
+       kleim:'20.08.2026 15:00',prilozh:'21.08.2026 10:00',doc:'21.08.2026 12:00',gov:'22.08.2026 14:00',vydacha:'22.08.2026 16:30'},
+   hist:[['Заявление принято','20.08.2026 09:00'],['Груз размещён на СВХ','20.08.2026 11:05'],
+         ['Документы сформированы','21.08.2026 12:00'],['Выпуск ИМ 40','22.08.2026 14:00'],['Выдано со склада','22.08.2026 16:30']]}
  ]};
 }
 
@@ -444,7 +503,7 @@ function toast(m){const t=document.getElementById('toast');t.textContent=m;t.cla
 /* ===================== СОСТОЯНИЕ ===================== */
 let ROLE='lab',VIEW='dash',CUR=null,TAB='obsh',DOC='prilozh',FILT='all',Q='';
 const A=()=>DB.apps.find(a=>a.id===CUR);
-const NAVL={lab:[{v:'dash',i:'▦',t:'Заявки'},{v:'proc',i:'◈',t:'Процесс'},{v:'rep',i:'▤',t:'Отчёты'},{v:'new',i:'＋',t:'Новая заявка'},{v:'tarif',i:'₸',t:'Тарифы'},{v:'komis',i:'☰',t:'Комиссия'}],
+const NAVL={lab:[{v:'dash',i:'▦',t:'Заявки'},{v:'proc',i:'◈',t:'Процесс'},{v:'rep',i:'▤',t:'Отчёты'},{v:'integ',i:'⇄',t:'Интеграции'},{v:'new',i:'＋',t:'Новая заявка'},{v:'tarif',i:'₸',t:'Тарифы'},{v:'komis',i:'☰',t:'Комиссия'}],
  client:[{v:'dash',i:'▤',t:'Мои заявки'},{v:'new',i:'＋',t:'Новая заявка'}]};
 
 function login(r){stopSlides();ROLE=r;VIEW='dash';CUR=null;
@@ -467,7 +526,7 @@ function render(){const c=document.getElementById('cont'),cr=document.getElement
 
  if(VIEW==='card'){c.innerHTML=card();cr.innerHTML=`<b>Заявки</b> / ${CUR}`;return}
  cr.innerHTML=`<b>${L(ROLE==='lab'?'Лаборатория':'Кабинет клиента')}</b>`;
- c.innerHTML={dash:dash,proc:procV,rep:repV,new:newapp,tarif:tarifV,komis:komisV}[VIEW]();
+ c.innerHTML={dash:dash,proc:procV,rep:repV,integ:integV,new:newapp,tarif:tarifV,komis:komisV}[VIEW]();
  if(VIEW==='dash'){const s=document.getElementById('q');if(s){s.value=Q;s.oninput=e=>{Q=e.target.value;const l=document.getElementById('tbody');if(l)l.innerHTML=rows()}}}
  nav()}
 
@@ -491,7 +550,7 @@ function rows(){const l=visible();
 function setF(f){FILT=f;render()}
 function dash(){const all=ROLE==='lab'?DB.apps:DB.apps.filter(a=>a.client==='Aurum Trade');
  const k=(l,v,d,c)=>`<div class="kpi"><div class="l"><span class="dot" style="background:${c}"></span>${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;
- const F=[['all',L('Все')],['act',L('Активные')],['imp',L('Импорт')],['svh',L('СВХ')],['fiz',L('Физлица')]];
+ const F=[['all',L('Все')],['act',L('Активные')],['svh',L('СВХ')],['eaes',L('ЕАЭС')],['fiz',L('Физлица')]];
  return `<div class="ph"><div><h1>${L(ROLE==='lab'?'Заявки':'Мои заявки')}</h1>
   <p>Пять сценариев на едином маршруте — от заявления до выдачи документов</p></div><div class="sp"></div>
   <button class="btn g" onclick="go('new')">＋ Новая заявка</button></div>
@@ -507,7 +566,7 @@ function dash(){const all=ROLE==='lab'?DB.apps:DB.apps.filter(a=>a.client==='Aur
  <tbody id="tbody">${rows()}</tbody></table></div>`}
 
 /* ===================== НОВАЯ ЗАЯВКА ===================== */
-let NT='imp';
+let NT='svh';
 function setNT(t){NT=t;render()}
 function createApp(){
  const g=id=>document.getElementById(id).value.trim();
@@ -618,12 +677,35 @@ function tObsh(a){const T=TYPES[a.type];
   <div class="panel"><div class="pnh"><h3>Комиссия</h3></div><div style="padding:2px 17px 8px">
    ${DB.komissiya.map(m=>`<div class="fieldr"><span class="k">${m.dol}</span><span class="v">${m.fio}</span></div>`).join('')}
    <div class="fieldr"><span class="k">Кворум</span><span class="v"><span class="pill">${DB.komissiya.length} из 3 ✓</span></span></div></div></div>
+  <div class="panel"><div class="pnh"><h3>Bitrix24</h3></div><div style="padding:2px 17px 10px">
+   ${a.crm?`<div class="fieldr"><span class="k">Сделка</span><span class="v">${a.crm.deal}
+     <a href="#" onclick="toast('Прототип: переход в Bitrix24');return false" style="margin-left:6px;font-size:11.5px;color:var(--blue)">открыть ↗</a></span></div>
+    <div class="fieldr"><span class="k">Статус сделки</span><span class="v">${a.crm.status}</span></div>
+    <div class="fieldr"><span class="k">Менеджер</span><span class="v">${a.crm.manager}</span></div>
+    <div class="fieldr"><span class="k">Синхронизация</span><span class="v">${a.crm.sync}</span></div>`
+   :`<div class="sub" style="padding:8px 0">Сделка не создана
+     <button class="btn sm" style="margin-left:8px" onclick="crmSync()">Создать в Bitrix24</button></div>`}
+   <div class="sub" style="padding-top:8px;border-top:1px solid var(--line2);margin-top:6px">Данные сделки хранятся в CRM и не дублируются в системе.</div>
+  </div></div>
+  ${a.svh?`<div class="panel"><div class="pnh"><h3>Склад временного хранения</h3></div><div style="padding:2px 17px 10px">
+   <div class="fieldr"><span class="k">Рег. номер ВХ</span><span class="v">${a.svh.regNo}</span></div>
+   <div class="fieldr"><span class="k">Транзитная декларация</span><span class="v">${a.svh.transit}</span></div>
+   <div class="fieldr"><span class="k">Страна отправления</span><span class="v">${a.svh.country}</span></div>
+   <div class="fieldr"><span class="k">Мест / вес брутто</span><span class="v">${a.svh.places} · ${a.svh.gross} кг</span></div>
+   <div class="fieldr"><span class="k">Стат. стоимость</span><span class="v">${a.svh.cost.toLocaleString('ru-RU')} USD</span></div>
+   <div class="fieldr"><span class="k">Помещён</span><span class="v">${a.svh.placedAt}</span></div>
+   <div class="fieldr"><span class="k">№ ДТ / выпуск</span><span class="v">${a.svh.dt||'—'}</span></div>
+  </div></div>`:''}
   <div class="panel"><div class="pnh"><h3>Гос-этапы</h3></div><div style="padding:2px 17px 10px">
    ${T.gov.length?T.gov.map(g=>`<div class="fieldr"><span class="k">${GOVN[g]}</span><span class="v">${a.gov[g]?a.gov[g]:'<span class="pill a">этап 2</span>'}</span></div>`).join(''):'<div class="sub" style="padding:8px 0">Не требуются для данного типа</div>'}</div></div>
  </div></div>
  <div class="panel" style="margin-top:16px"><div class="pnh"><h3>Приложенные документы</h3></div>
   <div style="padding:12px 17px">${a.files.length?a.files.map(f=>`<div style="display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line2)"><span style="width:28px;height:34px;border-radius:5px;background:var(--green-soft);border:1px solid var(--green-line);display:grid;place-items:center;font-size:8.5px;font-weight:800;color:var(--green-d)">PDF</span>${f}</div>`).join(''):'<div class="sub">Файлы не приложены</div>'}
   <button class="btn sm" style="margin-top:10px" onclick="addFile()">＋ Приложить файл</button></div></div>`}
+function crmSync(){const a=A();
+ a.crm={deal:'B24-'+(4400+Math.floor(Math.random()*99)),status:'Новая',manager:'Ерботина Ж.',sync:new Date().toLocaleString('ru-RU')};
+ a.hist.push(['Сделка создана в Bitrix24 — '+a.crm.deal,new Date().toLocaleString('ru-RU')]);
+ save();render();toast('Сделка создана в Bitrix24')}
 function addFile(){const n=prompt('Имя файла:','Документ.pdf');if(n){A().files.push(n);save();render();toast('Файл приложен')}}
 
 /* ===================== ВКЛАДКА: ОБРАЗЦЫ ===================== */
@@ -705,6 +787,56 @@ function kDel(i){A().kleim.splice(i,1);save();render()}
 function genDocs(){const a=A();a.generated=true;if(si(a.stage)<si('doc')){a.stage='doc';const n=new Date().toLocaleString('ru-RU');if(!a.sd)a.sd={};a.sd.doc=n;a.hist.push(['Документы сформированы',n])}
  save();TAB='doc';DOC=TYPES[a.type].docs[0];render();window.scrollTo(0,0);toast('Комплект сформирован')}
 
+
+/* ===================== ЭЦП: ПОДПИСАНИЕ ДОКУМЕНТОВ ===================== */
+const SIGPATHS=[
+ "M4 30 C 16 6, 26 40, 38 16 S 58 34, 72 12 C 80 2, 88 22, 104 18",
+ "M4 26 C 14 10, 20 36, 34 20 C 44 8, 50 34, 62 22 S 82 6, 100 26",
+ "M4 24 C 18 4, 22 38, 36 22 S 54 6, 66 26 C 74 38, 86 10, 102 20"
+];
+function facsimile(i,name){
+ return `<svg viewBox="0 0 112 40" style="width:104px;height:36px" aria-label="Факсимиле подписи ${name}">
+  <path d="${SIGPATHS[i%3]}" fill="none" stroke="#16357A" stroke-width="2.1"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M8 34 H 96" stroke="#16357A" stroke-width="1" opacity=".35"/></svg>`;
+}
+/* подписи по документу */
+function signsOf(a,kind){return (a.signs&&a.signs[kind])||[]}
+function isSigned(a,kind){return signsOf(a,kind).length>=DB.komissiya.length}
+function signDoc(kind,idx){
+ const a=A(); if(!a.signs)a.signs={}; if(!a.signs[kind])a.signs[kind]=[];
+ const m=DB.komissiya[idx];
+ if(a.signs[kind].some(x=>x.fio===m.fio)){toast('Уже подписано');return}
+ a.signs[kind].push({fio:m.fio,at:new Date().toLocaleString('ru-RU'),cert:m.cert,sig:m.sig});
+ a.hist.push([`Документ «${DOCN[kind][0]}» подписан ЭЦП — ${m.fio}`,new Date().toLocaleString('ru-RU')]);
+ save();render();toast('Подписано ЭЦП · '+m.fio);
+}
+function signAll(kind){
+ const a=A(); if(!a.signs)a.signs={}; a.signs[kind]=DB.komissiya.map(m=>({
+  fio:m.fio,at:new Date().toLocaleString('ru-RU'),cert:m.cert,sig:m.sig}));
+ a.hist.push([`Документ «${DOCN[kind][0]}» подписан всеми членами комиссии`,new Date().toLocaleString('ru-RU')]);
+ save();render();toast('Документ подписан комиссией');
+}
+function signPanel(a,kind){
+ if(kind==='kvit'||kind==='prilozh')
+  return `<div class="note b no-print"><span class="i">i</span><div>Этот документ не требует подписи комиссии.</div></div>`;
+ const done=signsOf(a,kind), full=isSigned(a,kind);
+ return `<div class="no-print" style="border:1px solid ${full?'var(--green-line)':'var(--amber-line)'};
+   background:${full?'var(--green-soft)':'var(--amber-soft)'};border-radius:var(--rs);padding:13px 15px;margin-bottom:14px">
+  <div style="display:flex;align-items:center;gap:9px;font-weight:700;font-size:13.5px;margin-bottom:9px">
+   ${full?'✓ Документ подписан ЭЦП':'⚿ Требуется подпись комиссии'}
+   <span class="sub" style="margin-left:auto">${done.length} из ${DB.komissiya.length}</span></div>
+  ${DB.komissiya.map((m,i)=>{const sg=done.find(x=>x.fio===m.fio);
+   return `<div style="display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid rgba(0,0,0,.06)">
+    <span style="font-size:12.5px;font-weight:600;min-width:150px">${m.fio}</span>
+    <span class="sub" style="min-width:150px">${m.dol}</span>
+    ${sg?`<span class="st o" style="font-size:11px"><span class="d"></span>подписано ${sg.at}</span>`
+        :`<button class="btn sm" onclick="signDoc('${kind}',${i})">Подписать ЭЦП</button>`}</div>`}).join('')}
+  ${!full?`<button class="btn g sm" style="margin-top:10px" onclick="signAll('${kind}')">Подписать всей комиссией</button>
+   <span class="sub" style="margin-left:8px">демонстрация: подпись через NCALayer</span>`:''}
+ </div>`;
+}
+
 /* ===================== ВКЛАДКА: ДОКУМЕНТЫ ===================== */
 const DOCN={prilozh:['Приложение к протоколу','замеры РФС'],protokol:['Протокол испытаний','форма ИЛ'],
  zakl:['Экспертное заключение','Приложение 3 Правил'],akt:['Акт экспертизы','форма ИЛ'],kvit:['Квитанция','приём и расчёт']};
@@ -718,10 +850,21 @@ function tDoc(a){
    return `<button class="doci ${DOC===d?'on':''}" onclick="setDoc('${d}')"><span class="ix">PDF</span>
    <span><span class="nm">${DOCN[d][0]}</span><br><span class="no">№${no} · ${DOCN[d][1]}</span></span></button>`}).join('')}
   <button class="btn sm" style="margin-top:6px;width:100%" onclick="window.print()">Печать / сохранить PDF</button></div>
-  <div>${paper(a,DOC)}</div></div>`}
+  <div>${signPanel(a,DOC)}${paper(a,DOC)}</div></div>`}
 function dochead(){return `<div class="dh"><div><b>${LAB.kz}</b><br>${LAB.adr}<br>Аккредитация ${LAB.att}</div>
  <div style="text-align:right"><b>${LAB.nm}</b><br>${LAB.adr}<br>БИН ${LAB.bin}</div></div>`}
-function sigs(){return `<div class="sigs">${DB.komissiya.map(m=>`<div><div class="sigline"></div>${m.dol}<br><b>${m.fio}</b></div>`).join('')}</div>`}
+function sigs(a,kind){
+ const done=(a&&kind)?signsOf(a,kind):[];
+ return `<div class="sigs">${DB.komissiya.map(m=>{const sg=done.find(x=>x.fio===m.fio);
+  return `<div>${sg?`<div style="height:36px;display:flex;align-items:flex-end">${facsimile(sg.sig,sg.fio)}</div>
+   <div style="border-bottom:1px solid #666;margin-bottom:3px"></div>`:'<div class="sigline"></div>'}
+   ${m.dol}<br><b>${m.fio}</b>
+   ${sg?`<div style="font-size:8px;color:#16357A;margin-top:2px;line-height:1.3">подписано ЭЦП<br>${sg.at}<br>серт. ${sg.cert}</div>`:''}</div>`}).join('')}</div>
+ ${done.length>=DB.komissiya.length?`<div style="margin-top:10px;border:1px solid #16357A;border-radius:5px;
+   padding:6px 9px;font-size:8.5px;color:#16357A;display:inline-block;line-height:1.4">
+   <b>ДОКУМЕНТ ПОДПИСАН ЭЛЕКТРОННОЙ ЦИФРОВОЙ ПОДПИСЬЮ</b><br>
+   Национальный удостоверяющий центр РК · подписей: ${done.length} · проверка подлинности пройдена</div>`:''}`;
+}
 function paper(a,d){
  const G=a.samples.filter(s=>s.met==='Золото'),P=a.samples.filter(s=>s.met==='Платина'),S=a.samples.filter(s=>s.met==='Серебро');
  const tot=arr=>({m:arr.reduce((x,s)=>x+(+s.mass||0),0).toFixed(2),ch:arr.reduce((x,s)=>x+chim(s),0).toFixed(2)});
@@ -749,7 +892,7 @@ function paper(a,d){
   ${a.samples.map((s,i)=>`<tr><td>${i+1}</td><td>${s.nm}</td><td>${s.qty}</td><td>${(+s.mass).toFixed(2)}</td><td>${s.met}</td>
    <td>нормируемое ${normOf(+s.proba)}<br><b>фактическое ${avg(s)}</b></td><td>${s.proba}</td>
    <td>${+s.cnt?`${s.vst}, ${s.cnt} шт, ${s.kar} кар`:'—'}</td></tr>`).join('')}
-  </tbody></table><div style="margin-top:7px">Испытания проведены методом: <b>${METOD}</b></div>${sigs()}</div>`;
+  </tbody></table><div style="margin-top:7px">Испытания проведены методом: <b>${METOD}</b></div>${sigs(a,'protokol')}</div>`;
 
  if(d==='zakl')return `<div class="paper"><div style="text-align:right;font-size:9.5px;color:#666">(Приложение 3 Правил)</div>
   <div class="dt">ЭКСПЕРТНОЕ ЗАКЛЮЧЕНИЕ №${a.nums.zakl}</div><div class="dd">от ${a.kvitDate}</div>
@@ -767,7 +910,7 @@ function paper(a,d){
    <td>${+s.cnt?`${s.cnt} шт, ${s.kar} кар, ${s.vst}`:'—'}</td><td>${s.country||'—'}</td></tr>`).join('')}
   ${grp.map(([m,arr])=>`<tr style="background:#F2F5F3"><td colspan="3"><b>ИТОГО ${m}</b></td><td><b>${tot(arr).m}</b></td>
    <td colspan="4">Расчётная химически чистая масса: <b>${tot(arr).ch} г</b></td></tr>`).join('')}
-  </tbody></table><div style="margin-top:7px">Экспертиза проведена методом: <b>${METOD}</b></div>${sigs()}</div>`;
+  </tbody></table><div style="margin-top:7px">Экспертиза проведена методом: <b>${METOD}</b></div>${sigs(a,'zakl')}</div>`;
 
  if(d==='akt')return `<div class="paper">${dochead()}
   <div class="dt">АКТ ЭКСПЕРТИЗЫ №${a.nums.akt}</div><div class="dd">от ${a.kvitDate}</div>
@@ -782,7 +925,7 @@ function paper(a,d){
    <td>${s.vst&&!+s.cnt?s.vst+' — не является драгоценным камнем':'—'}</td></tr>`).join('')}
   </tbody></table>
   ${a.nums.zakl?`<div style="margin-top:7px">Количество изделий и заявленные пробы соответствуют указанному в экспертном заключении №${a.nums.zakl}.</div>`:''}
-  ${sigs()}</div>`;
+  ${sigs(a,'akt')}</div>`;
 
  const rows=calcRows(a),s1=rows.reduce((x,r)=>x+r.sum,0),s2=rows.reduce((x,r)=>x+r.nds,0);
  return `<div class="paper"><div style="text-align:center;font-weight:700">${LAB.nm}</div>
@@ -902,26 +1045,49 @@ function artDoc(){return `<svg viewBox="0 0 300 260" fill="none">
    <g stroke="#fff" stroke-width=".9" opacity=".55"><path d="M0 0 H56 M14 -26 L28 22 M42 -26 L28 22"/></g></g>
  </g></svg>`}
 
+
+/* фактура камня с золотыми прожилками — только для баннеров */
+function veinLayer(seed){
+ const paths=[
+  "M-40 96 C 170 44, 350 136, 570 82 S 910 22, 1140 88",
+  "M-40 182 C 210 128, 390 224, 610 168 S 950 106, 1140 176",
+  "M-40 272 C 160 226, 370 312, 600 256 S 940 194, 1140 264"
+ ];
+ return `<svg class="veins" viewBox="0 0 1100 380" preserveAspectRatio="none" aria-hidden="true">
+  <defs><linearGradient id="vg${seed}" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#8C6C24" stop-opacity=".05"/>
+    <stop offset=".3" stop-color="#EBD09B" stop-opacity=".85"/>
+    <stop offset=".6" stop-color="#B08A33" stop-opacity=".6"/>
+    <stop offset=".82" stop-color="#EBD09B" stop-opacity=".8"/>
+    <stop offset="1" stop-color="#8C6C24" stop-opacity=".08"/></linearGradient>
+   <linearGradient id="wg${seed}" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity=".09"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+   </linearGradient></defs>
+  ${paths.map((d,i)=>`<path d="${d}" fill="none" stroke="url(#wg${seed})" stroke-width="${30+i*9}" opacity=".45"/>`).join('')}
+  ${paths.map((d,i)=>`<path d="${d}" fill="none" stroke="url(#vg${seed})" stroke-width="${2.2-i*0.4}" opacity="${.85-i*.15}" stroke-linecap="round"/>`).join('')}
+ </svg>`;
+}
+
 const SLIDES=[
- {bg:'linear-gradient(125deg,#0B2018 0%,#0C2E22 46%,#0A7A54 130%)',glow:'rgba(98,217,154,.45)',
+ {bg:'linear-gradient(125deg,#06231A 0%,#0C2A22 45%,#137C46 135%)',glow:'rgba(235,208,155,.28)',
   eyebrow:'Испытательная лаборатория',
   h:'Сертифицированная точность',
   p:'Единая система приёмки, экспертизы и оформления документов на драгоценные металлы и камни. Пять сценариев — от импорта до физических лиц.',
   art:artDiamond,
   stats:[['5','сценариев'],['9','этапов'],['5','документов']]},
- {bg:'linear-gradient(125deg,#0A1330 0%,#14235C 48%,#2E5FBF 130%)',glow:'rgba(159,212,245,.5)',
+ {bg:'linear-gradient(125deg,#04201A 0%,#0B3227 48%,#0F5C3A 132%)',glow:'rgba(235,208,155,.32)',
   eyebrow:'Диагностика драгоценных камней',
   h:'Каждая грань под контролем',
   p:'Количество, масса в каратах, цвет, чистота и форма огранки фиксируются в карточке образца и автоматически попадают в протокол и экспертное заключение.',
   art:artGems,
   stats:[['34','вставки в партии'],['13,509','карат'],['4','вида огранки']]},
- {bg:'linear-gradient(125deg,#2A1B06 0%,#5A3D0E 46%,#C79A38 130%)',glow:'rgba(255,227,160,.45)',
+ {bg:'linear-gradient(125deg,#07251C 0%,#123A2A 44%,#8C6C24 138%)',glow:'rgba(235,208,155,.40)',
   eyebrow:'Опробование и клеймение',
   h:'Проба подтверждается расчётом',
   p:'Два измерения методом РФС, автоматическое среднее, проверка на соответствие нормируемому диапазону и расчёт химически чистой массы.',
   art:artGold,
   stats:[['750','проба Au'],['95,0–95,5','диапазон Pt'],['×2','измерения']]},
- {bg:'linear-gradient(125deg,#0C1C16 0%,#143A2B 46%,#0E9F6E 130%)',glow:'rgba(98,217,154,.4)',
+ {bg:'linear-gradient(125deg,#06231A 0%,#0F3A2C 46%,#137C46 132%)',glow:'rgba(235,208,155,.30)',
   eyebrow:'Автоматизация документооборота',
   h:'Один ввод — весь комплект',
   p:'Приложение, протокол испытаний, экспертное заключение, акт экспертизы и квитанция формируются из одной записи. Расхождения между документами исключены.',
@@ -930,6 +1096,7 @@ const SLIDES=[
 ];
 function slideHTML(sl,i){
  return `<div class="slide ${i===SLIDE?'on':''}" style="background:${sl.bg}">
+  ${veinLayer(i)}
   <div class="glow" style="width:340px;height:340px;background:${sl.glow};right:-60px;top:-90px"></div>
   <div class="txt">
    <div class="eyebrow">${sl.eyebrow}</div><h2>${sl.h}</h2><p>${sl.p}</p>
@@ -1062,13 +1229,13 @@ const DICT={
  'Отчёты':'Есептер','Главная':'Басты бет','Последние заявки':'Соңғы өтінімдер','Операции':'Операциялар','Кабинет':'Кабинет','Мои заявки':'Менің өтінімдерім',
  'Лаборатория':'Зертхана','Кабинет клиента':'Клиент кабинеті','Всего':'Барлығы','В работе':'Жұмыста',
  'Готовы документы':'Құжаттар дайын','Выдано':'Берілді','Реестр':'Тізілім','Все':'Барлығы','Активные':'Белсенді',
- 'Импорт':'Импорт','СВХ':'УКҚ','Физлица':'Жеке тұлғалар','Тип':'Түрі','Заявитель':'Өтініш беруші',
+ 'Импорт':'Импорт','ЕАЭС':'ЕАЭО','СВХ':'УКҚ','Физлица':'Жеке тұлғалар','Тип':'Түрі','Заявитель':'Өтініш беруші',
  'Образцы':'Үлгілер','Этап':'Кезең','Статус':'Мәртебе','Заявок не найдено':'Өтінімдер табылмады',
  'Общее':'Жалпы','Экспертиза':'Сараптама','Документы':'Құжаттар','Расчёт':'Есептеу','История':'Тарих',
  'К реестру':'Тізілімге','Заявление':'Өтініш','Квитанция':'Түбіртек','Приём изделий':'Бұйымдарды қабылдау',
  'Опробование':'Сынама алу','Клеймение':'Таңбалау','Замеры':'Өлшеулер','Гос-этапы':'Мем. кезеңдер','Выдача':'Беру',
  'Новая':'Жаңа','Приём':'Қабылдау','Выдана':'Берілді','Эксперт':'Сарапшы','Оператор приёма':'Қабылдау операторы',
- 'Специалист лаборатории':'Зертхана маманы','Импорт · СВХ':'Импорт · УКҚ','Реализаторы РК':'ҚР сатушылары',
+ 'Специалист лаборатории':'Зертхана маманы','Импорт · СВХ':'Импорт · УКҚ','Ввоз из ЕАЭС/СНГ':'ЕАЭО/ТМД елдерінен әкелу','Реализаторы РК':'ҚР сатушылары',
  'Физические лица':'Жеке тұлғалар','Экспорт':'Экспорт','Выйти':'Шығу','Сбросить к исходным':'Бастапқыға қайтару',
  'Выручка':'Түсім','Металлы':'Металдар','Период':'Кезең','Печать':'Басып шығару','Скачать CSV':'CSV жүктеу',
  'Золото':'Алтын','Платина':'Платина','Серебро':'Күміс','Масса, г':'Массасы, г','Изделий':'Бұйымдар',
@@ -1077,13 +1244,13 @@ const DICT={
  'Отчёты':'Reports','Главная':'Home','Последние заявки':'Recent applications','Операции':'Operations','Кабинет':'Account','Мои заявки':'My applications',
  'Лаборатория':'Laboratory','Кабинет клиента':'Client account','Всего':'Total','В работе':'In progress',
  'Готовы документы':'Documents ready','Выдано':'Released','Реестр':'Registry','Все':'All','Активные':'Active',
- 'Импорт':'Import','СВХ':'Bonded WH','Физлица':'Individuals','Тип':'Type','Заявитель':'Applicant',
+ 'Импорт':'Import','ЕАЭС':'EAEU','СВХ':'Bonded WH','Физлица':'Individuals','Тип':'Type','Заявитель':'Applicant',
  'Образцы':'Samples','Этап':'Stage','Статус':'Status','Заявок не найдено':'No applications found',
  'Общее':'General','Экспертиза':'Expertise','Документы':'Documents','Расчёт':'Pricing','История':'History',
  'К реестру':'Back to registry','Заявление':'Application','Квитанция':'Receipt','Приём изделий':'Intake',
  'Опробование':'Assay','Клеймение':'Hallmarking','Замеры':'Measurements','Гос-этапы':'Gov. stages','Выдача':'Release',
  'Новая':'New','Приём':'Intake','Выдана':'Released','Эксперт':'Expert','Оператор приёма':'Intake operator',
- 'Специалист лаборатории':'Lab specialist','Импорт · СВХ':'Import · Bonded WH','Реализаторы РК':'KZ resellers',
+ 'Специалист лаборатории':'Lab specialist','Импорт · СВХ':'Import · Bonded WH','Ввоз из ЕАЭС/СНГ':'Import from EAEU/CIS','Реализаторы РК':'KZ resellers',
  'Физические лица':'Individuals','Экспорт':'Export','Выйти':'Sign out','Сбросить к исходным':'Reset demo data',
  'Выручка':'Revenue','Металлы':'Metals','Период':'Period','Печать':'Print','Скачать CSV':'Download CSV',
  'Золото':'Gold','Платина':'Platinum','Серебро':'Silver','Масса, г':'Mass, g','Изделий':'Items',
@@ -1103,6 +1270,39 @@ function applyPrefs(){document.documentElement.setAttribute('data-theme',THEME);
 function logout(){document.getElementById('app').classList.add('hide');
  document.getElementById('login').classList.remove('hide');CUR=null;VIEW='dash';window.scrollTo(0,0);
  SLIDE=0;renderLoginHero()}
+
+
+/* ===================== ИНТЕГРАЦИИ ===================== */
+function integV(){
+ const withCrm=DB.apps.filter(a=>a.crm), without=DB.apps.filter(a=>!a.crm);
+ const jrn=DB.apps.filter(a=>a.crm).map(a=>({t:a.crm.sync,app:a.id,op:'Создание/обновление сделки '+a.crm.deal,st:'успешно'}))
+   .concat(without.length?[{t:'—',app:without[0].id,op:'Сделка не создана',st:'ожидает'}]:[]);
+ return `<div class="ph"><div><h1>Интеграции</h1><p>Состояние подключений и журнал обменов</p></div></div>
+ <div class="grid2" style="margin-bottom:16px">
+  <div class="panel"><div class="pnh"><span class="dot" style="background:var(--green)"></span><h3 style="margin-left:8px">Bitrix24</h3>
+   <div class="sp"></div><span class="st o"><span class="d"></span>подключено</span></div>
+   <div style="padding:2px 17px 10px">
+    <div class="fieldr"><span class="k">Способ подключения</span><span class="v">REST API + вебхуки</span></div>
+    <div class="fieldr"><span class="k">Заявок связано со сделками</span><span class="v">${withCrm.length} из ${DB.apps.length}</span></div>
+    <div class="fieldr"><span class="k">Последний обмен</span><span class="v">${withCrm.length?withCrm[0].crm.sync:'—'}</span></div>
+    <div class="fieldr"><span class="k">Ошибок за сутки</span><span class="v">0</span></div>
+   </div></div>
+  <div class="panel"><div class="pnh"><span class="dot" style="background:var(--amber)"></span><h3 style="margin-left:8px">Государственные системы</h3>
+   <div class="sp"></div><span class="st w"><span class="d"></span>этап 2</span></div>
+   <div style="padding:2px 17px 10px">
+    <div class="fieldr"><span class="k">НИП «Кеден»</span><span class="v">ручной ввод</span></div>
+    <div class="fieldr"><span class="k">Техрегулирование</span><span class="v">ручной ввод</span></div>
+    <div class="fieldr"><span class="k">Подпись ЭЦП</span><span class="v">NCALayer, подключено</span></div>
+    <div class="sub" style="padding-top:8px">Автоматический обмен через государственный шлюз — второй этап.</div>
+   </div></div>
+ </div>
+ <div class="panel"><div class="pnh"><h3>Журнал обменов</h3><div class="sp"></div>
+  <button class="btn sm" onclick="toast('Прототип: повторная отправка')">Повторить неуспешные</button></div>
+ <table class="t"><thead><tr><th>Время</th><th>Заявка</th><th>Операция</th><th>Результат</th></tr></thead><tbody>
+ ${jrn.map(j=>`<tr><td class="sub">${j.t}</td><td class="idc">${j.app}</td><td>${j.op}</td>
+  <td><span class="st ${j.st==='успешно'?'o':'w'}"><span class="d"></span>${j.st}</span></td></tr>`).join('')}
+ </tbody></table></div>`;
+}
 
 /* ===================== ОТЧЁТЫ ===================== */
 function metalTotals(apps){const r={};
@@ -1124,14 +1324,85 @@ function expReg(){const done=DB.apps.filter(a=>a.generated);
 function expDgd(){const out=DB.apps.filter(a=>a.stage==='vydacha');
  csv('otchet-dgd.csv',[['Заявка','Клиент','БИН/ИИН','Образцов','Заключение','Дата выдачи']]
   .concat(out.map(a=>[a.id,a.client,a.bin,a.samples.length,a.nums.zakl||'—',(a.sd&&a.sd.vydacha)||a.kvitDate])))}
+
+/* ---- отчётность СВХ по формам ДГД ---- */
+let REPTAB='svod';
+function setRep(t){REPTAB=t;render()}
+const svhApps=()=>DB.apps.filter(a=>a.svh);
+function dailyRows(){return svhApps().map((a,i)=>({n:i+1,a}))}
+function expDaily(){
+ const head=['№','Наименование СВХ','Рег. номер ВХ','Номер транзитной декларации','Код там. органа','Страна отправления',
+  'Получатель','БИН/ИИН','Грузовое авто','Наименование товара','Мест','Вес брутто, кг','Стат. стоимость, USD',
+  '№ ДТ','Дата выпуска','Перевозчик','Страна перевозчика'];
+ csv('ezhednevnyi-otchet-svh.csv',[head].concat(dailyRows().map(({n,a})=>[n,'ТОО ЦНЭ ДМиДК ИЛ',a.svh.regNo,a.svh.transit,
+  a.svh.code,a.svh.country,a.client,a.bin,a.svh.vehicle,a.svh.goods,a.svh.places,a.svh.gross,a.svh.cost,
+  a.svh.dt,a.svh.released,a.svh.carrier,a.svh.carrierCountry])))}
+function expQuarter(){
+ const head=['№','Дата и время помещения','Приказ','Номер транзитной декларации','Лицо, помещающее товары',
+  'Гос. номер ТС','Наименование товара','Кол-во мест','Вес брутто','Место (бокс)','Номер ДТ (расход)',
+  'Кол-во мест (расход)','Вес (расход)','Дата выдачи','Остаток мест','Остаток вес'];
+ csv('ezhekvartalnyi-otchet-svh.csv',[head].concat(svhApps().map((a,i)=>{const out=!!a.svh.released;
+  return [i+1,a.svh.placedAt,'650 П',a.svh.transit,a.client,a.svh.vehicle,a.svh.goods,a.svh.places,a.svh.gross,
+   a.svh.box,a.svh.dt||'',out?a.svh.places:'',out?a.svh.gross:'',a.svh.released||'',out?'':a.svh.places,out?'':a.svh.gross]})))}
+function repDaily(){
+ const rows=dailyRows();
+ return `<div class="note b"><span class="i">i</span><div>Отчёт формируется по форме ДГД и дополняется автоматически при каждом поступлении груза на СВХ. Учитываются только заявки типа «Импорт · СВХ».</div></div>
+ <div class="panel"><div class="pnh"><h3>Ежедневный отчёт по поступлению грузов на СВХ</h3><div class="sp"></div>
+  <span class="sub">ТОО «ЦНЭ ДМиДК» · ${new Date().toLocaleDateString('ru-RU')}</span>
+  <button class="btn sm" onclick="expDaily()">Скачать CSV</button></div>
+ <div style="overflow-x:auto"><table class="t" style="min-width:1200px"><thead><tr>
+  <th>№</th><th>Рег. № ВХ</th><th>Транзитная декл.</th><th>Страна отпр.</th><th>Получатель</th><th>БИН/ИИН</th>
+  <th>№ Т/С</th><th>Товар</th><th class="rt">Мест</th><th class="rt">Брутто, кг</th><th class="rt">Стоимость, USD</th>
+  <th>№ ДТ</th><th>Дата выпуска</th></tr></thead><tbody>
+ ${rows.map(({n,a})=>`<tr class="row" onclick="openApp('${a.id}')"><td>${n}</td><td class="idc" style="font-size:11.5px">${a.svh.regNo}</td>
+  <td class="sub">${a.svh.transit}</td><td>${a.svh.country}</td><td>${a.client}</td><td class="sub">${a.bin}</td>
+  <td class="sub">${a.svh.vehicle||'—'}</td><td>${a.svh.goods}</td><td class="rt">${a.svh.places}</td>
+  <td class="rt">${a.svh.gross}</td><td class="rt">${a.svh.cost.toLocaleString('ru-RU')}</td>
+  <td class="sub">${a.svh.dt||'—'}</td><td class="sub">${a.svh.released||'—'}</td></tr>`).join('')
+  ||'<tr><td colspan="13" style="padding:24px;text-align:center;color:var(--muted)">Поступлений нет</td></tr>'}
+ </tbody></table></div></div>`;
+}
+function repQuarter(){
+ const list=svhApps();
+ const ost=list.filter(a=>!a.svh.released);
+ return `<div class="note b"><span class="i">i</span><div>Отчёт по Правилам ведения учёта товаров владельцами складов временного хранения: приход, расход и остаток за квартал.</div></div>
+ <div class="panel" style="margin-bottom:16px"><div class="pnh"><h3>Ежеквартальный отчёт · приход и расход</h3><div class="sp"></div>
+  <button class="btn sm" onclick="expQuarter()">Скачать CSV</button></div>
+ <div style="overflow-x:auto"><table class="t" style="min-width:1150px"><thead><tr>
+  <th>№</th><th>Дата помещения</th><th>Транзитная декл.</th><th>Лицо, помещающее товары</th><th>Товар</th>
+  <th class="rt">Приход мест</th><th class="rt">Приход, кг</th><th>Бокс</th><th>№ ДТ (расход)</th>
+  <th class="rt">Расход мест</th><th>Дата выдачи</th></tr></thead><tbody>
+ ${list.map((a,i)=>{const out=!!a.svh.released;
+  return `<tr class="row" onclick="openApp('${a.id}')"><td>${i+1}</td><td class="sub">${a.svh.placedAt}</td>
+  <td class="sub">${a.svh.transit}</td><td>${a.client}</td><td>${a.svh.goods}</td>
+  <td class="rt">${a.svh.places}</td><td class="rt">${a.svh.gross}</td><td>${a.svh.box}</td>
+  <td class="sub">${a.svh.dt||'—'}</td><td class="rt">${out?a.svh.places:'—'}</td>
+  <td class="sub">${a.svh.released||'—'}</td></tr>`}).join('')}
+ </tbody></table></div></div>
+ <div class="panel"><div class="pnh"><h3>Остаток товаров на СВХ</h3><div class="sp"></div>
+  <span class="sub">позиций: ${ost.length} · мест: ${ost.reduce((x,a)=>x+a.svh.places,0)} · ${ost.reduce((x,a)=>x+a.svh.gross,0).toFixed(2)} кг</span></div>
+ <table class="t"><thead><tr><th>Рег. № ВХ</th><th>Страна</th><th>Получатель</th><th class="rt">Мест</th><th class="rt">Брутто, кг</th><th class="rt">Стоимость, USD</th></tr></thead><tbody>
+ ${ost.map(a=>`<tr class="row" onclick="openApp('${a.id}')"><td class="idc" style="font-size:11.5px">${a.svh.regNo}</td>
+  <td>${a.svh.country}</td><td>${a.client}</td><td class="rt">${a.svh.places}</td>
+  <td class="rt">${a.svh.gross}</td><td class="rt">${a.svh.cost.toLocaleString('ru-RU')}</td></tr>`).join('')
+  ||'<tr><td colspan="6" style="padding:22px;text-align:center;color:var(--muted)">Остатков нет</td></tr>'}
+ </tbody></table></div>`;
+}
+
 function repV(){
+ const tabs=[['svod','Сводка'],['daily','Ежедневный СВХ'],['quarter','Ежеквартальный СВХ']];
+ const head=`<div class="ph"><div><h1>${L('Отчёты')}</h1><p>Сводные данные и отчётность для органов государственных доходов</p></div>
+  <div class="sp"></div><button class="btn no-print" onclick="window.print()">${L('Печать')}</button></div>
+  <div class="tabs no-print">${tabs.map(t=>`<button class="tab ${REPTAB===t[0]?'on':''}" onclick="setRep('${t[0]}')">${t[1]}</button>`).join('')}</div>`;
+ if(REPTAB==='daily')return head+repDaily();
+ if(REPTAB==='quarter')return head+repQuarter();
+ return head+repSvod();}
+function repSvod(){
  const apps=DB.apps,done=apps.filter(a=>a.generated),out=apps.filter(a=>a.stage==='vydacha');
  const mt=metalTotals(apps),rev=revenue(apps);
  const byType=Object.entries(TYPES).map(([k,T])=>({T,n:apps.filter(a=>a.type===k).length})).filter(x=>x.n);
  const k=(l,v,d,c)=>`<div class="kpi"><div class="l"><span class="dot" style="background:${c}"></span>${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;
- return `<div class="ph"><div><h1>${L('Отчёты')}</h1><p>Сводные данные по заявкам, документам, металлам и выручке</p></div>
-  <div class="sp"></div><button class="btn no-print" onclick="window.print()">${L('Печать')}</button></div>
- <div class="kpis">
+ return `<div class="kpis">
   ${k(L('Заявок'),apps.length,'всего в системе','var(--blue)')}
   ${k(L('Документы'),done.length,'комплектов сформировано','var(--green)')}
   ${k(L('Выдано'),out.length,'заявок закрыто','var(--green-d)')}
